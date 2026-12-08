@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Motion · Collection</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <style>
+    body { background: #f0efec; color: #111; }
+    header { padding: 8vh 40px 5vh; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+    h1 { margin: 0; font: 900 clamp(64px, 13vw, 210px)/0.82 "Archivo", sans-serif; font-stretch: 70%; letter-spacing: -0.02em; text-transform: uppercase; }
+    h1 em { font: italic 400 0.55em/1 "Instrument Serif", serif; text-transform: none; letter-spacing: -0.02em; }
+    header p { margin: 0; max-width: 300px; font-size: 15px; line-height: 1.5; color: #555; }
+
+    .list { list-style: none; margin: 0; padding: 0 40px 10vh; border-top: 1px solid #d6d5d1; }
+    .list li { border-bottom: 1px solid #d6d5d1; }
+    .list a {
+      display: grid; grid-template-columns: 70px 1fr 1fr 220px; gap: 24px; align-items: center;
+      padding: 26px 0; text-decoration: none; position: relative;
+    }
+    .list .n { font-size: 14px; color: #888; }
+    .list h2 { margin: 0; font: 800 clamp(30px, 4.6vw, 68px)/0.95 "Archivo", sans-serif; letter-spacing: -0.03em; text-transform: uppercase; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .list a:hover h2 { transform: translateX(14px); }
+    .list .desc { font-size: 14px; line-height: 1.5; color: #555; max-width: 380px; }
+    .list .desc b { display: block; color: #111; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+    .list .thumb { width: 220px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: #ddd; }
+    .list .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .list a:hover .thumb img { transform: scale(1.08); }
+
+    .thumb.letter { position: relative; background: #f7f6f3; display: grid; place-items: center; }
+    .thumb.letter svg { width: 100%; height: 100%; }
+
+    footer { padding: 0 40px 40px; font-size: 12px; color: #888; }
+
+    @media (max-width: 860px) {
+      header { grid-template-columns: 1fr; }
+      .list a { grid-template-columns: 40px 1fr; }
+      .list .desc { grid-column: 2; }
+      .list .thumb { grid-column: 2; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stock<br>Motion <em>collection</em></h1>
+    <p>Scroll-driven motion studies to reuse in client sites. Each piece runs on its own page with plain HTML, CSS and JavaScript.</p>
+  </header>
+
+  <ul class="list">
+    <li>
+      <a href="pieces/letter-reveal.html">
+        <span class="n">01</span>
+        <h2>Letter Reveal</h2>
+        <span class="desc"><b>Scroll · SVG clip</b>An outlined serif “S” with depth draws itself in, fills with a photo, then zooms into its thickest stroke until the photo becomes a full-screen hero.</span>
+        <span class="thumb letter">
+          <svg viewBox="0 0 220 138" aria-hidden="true">
+            <defs><clipPath id="tS"><text x="110" y="124" text-anchor="middle" font-family="Playfair Display" font-weight="900" font-size="150">S</text></clipPath></defs>
+            <image href="assets/img/hero-dune.webp" width="220" height="138" preserveAspectRatio="xMidYMid slice" clip-path="url(#tS)" />
+            <text x="120" y="117" text-anchor="middle" font-family="Playfair Display" font-weight="900" font-size="150" fill="none" stroke="#111" stroke-width=".8">S</text>
+          </svg>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="pieces/word-index.html">
+        <span class="n">02</span>
+        <h2>Word Index</h2>
+        <span class="desc"><b>Scroll · Blend modes</b>A big-type project index. The active title turns to ink, its photo slides in behind it, and the letters over the photo flip colour.</span>
+        <span class="thumb"><img src="assets/img/word-ice.webp" alt="" /></span>
+      </a>
+    </li>
+    <li>
+      <a href="pieces/connected-stories.html">
+        <span class="n">03</span>
+        <h2>Connected Stories</h2>
+        <span class="desc"><b>Scroll · Parallax · SVG links</b>Archive photos float around a story and are tied to it by curved lines. Scrolling walks the timeline and lights up each memory in turn.</span>
+        <span class="thumb"><img src="assets/img/story-cafe.webp" alt="" /></span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>Images generated for this collection. Brands and projects shown are fictional.</footer>
+</body>
+</html>
