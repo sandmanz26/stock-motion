@@ -1,6 +1,6 @@
 # Stock Motion
 
-A collection of scroll-driven motion studies. Plain HTML, CSS and JavaScript, no build step.
+A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, no build step.
 
 | # | Piece | Technique |
 |---|-------|-----------|
@@ -8,6 +8,8 @@ A collection of scroll-driven motion studies. Plain HTML, CSS and JavaScript, no
 | 02 | [Word Index](pieces/word-index.html) | Big-type project list. The active title turns to ink, its photo slides in behind it, and letters over the photo invert (`mix-blend-mode: difference` clipped to the card). List/Grid toggle. |
 | 03 | [Connected Stories](pieces/connected-stories.html) | Archive photos float with parallax around a central story, joined by curved SVG lines. Scrolling walks a timeline and lights up each photo. |
 | 04 | [Drift Portfolio](pieces/drift-portfolio.html) | Project images drift on a 3D diagonal (`perspective`, `rotateX/Y`) and bend with scroll speed. A centred project list, details, colour swatches and a rolling counter (`mix-blend-mode: difference`) follow the scroll. |
+| 05 | [Drag Canvas](pieces/drag-canvas.html) | Endless wall of illustrated portraits with drag, inertia, wheel and arrow keys (recycled tile pool, so it never runs out). View switcher: Grid, List with hover preview, Gallery (native scroll-snap). Search dims non-matching tiles. |
+| 06 | [Curved Carousel](pieces/curved-carousel.html) | Cards sliced into strips and set on the inside of a CSS 3D cylinder, viewed from off-axis so the sides bend toward you. Drag/swipe/wheel/arrow keys with snapping, moving floor grid, Featured/Full toggle. |
 
 ## Run locally
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curved Carousel · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    html, body { height: 100%; }
+    body { background: #000; color: #fff; overflow: hidden; font: 500 14px/1.2 "Archivo", sans-serif; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+    .ui { position: fixed; z-index: 10; text-transform: uppercase; letter-spacing: .01em; }
+    .tl { top: 36px; left: 5vw; }
+    .tr { top: 36px; right: 5vw; }
+    .bl { bottom: 50px; left: 5vw; display: flex; gap: 8px; }
+    .bl button { color: #777; text-transform: uppercase; }
+    .bl button[aria-pressed="true"] { color: #fff; }
+    .br { bottom: 50px; right: 5vw; }
+    .hint { bottom: 50px; left: 50%; transform: translateX(-50%); color: #666; font-size: 12px; letter-spacing: .12em; }
+
+    /* the viewer stands inside a cylinder; cards are sliced into strips set on its wall */
+    .scene { position: fixed; inset: 0; perspective: 1000px; perspective-origin: 50% 48%; overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+    .scene.dragging { cursor: grabbing; }
+    .ring { position: absolute; left: 50%; top: 48%; width: 0; height: 0; transform-style: preserve-3d; }
+    .card { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+    .strip {
+      position: absolute; left: 0; top: 0; backface-visibility: hidden;
+      background-repeat: no-repeat; background-color: #1a1a1a;
+    }
+    .strip.first { border-radius: 34px 0 0 34px; }
+    .strip.last { border-radius: 0 34px 34px 0; }
+    .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), transparent 40%); pointer-events: none; }
+    .strip .dim { position: absolute; inset: 0; background: #000; pointer-events: none; }
+
+    .label { position: absolute; left: 0; top: 0; font: 400 72px/1 "Archivo", sans-serif; pointer-events: none; letter-spacing: -0.03em; white-space: nowrap; text-transform: none; }
+    .go { position: absolute; left: 0; top: 0; width: 80px; height: 80px; border-radius: 50%; background: #000; display: grid; place-items: center; font-size: 30px; pointer-events: none; }
+
+    /* receding floor grid */
+    .floor {
+      position: fixed; left: -60%; right: -60%; bottom: 0; height: 70vh; z-index: 0;
+      transform: perspective(600px) rotateX(62deg); transform-origin: 50% 100%;
+      background-image:
+        linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px);
+      background-size: 90px 90px;
+      -webkit-mask-image: linear-gradient(to top, #000 20%, transparent 80%);
+      mask-image: linear-gradient(to top, #000 20%, transparent 80%);
+      pointer-events: none;
+    }
+    .stars { position: fixed; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 70% 12%, #fff, transparent), radial-gradient(1px 1px at 40% 30%, #aaa, transparent), radial-gradient(1px 1px at 85% 40%, #ccc, transparent), radial-gradient(1px 1px at 25% 8%, #999, transparent), radial-gradient(1px 1px at 58% 22%, #bbb, transparent); }
+
+    .sm-back { top: auto; bottom: 90px; left: 5vw; background: rgba(255,255,255,.12); }
+
+    @media (max-width: 760px) {
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="floor" id="floor"></div>
+  <div class="scene" id="scene" aria-label="Drag sideways to turn the carousel">
+    <div class="ring" id="ring"></div>
+  </div>
+
+  <div class="ui tl">Nadia Kirana</div>
+  <button type="button" class="ui tr">Profile</button>
+  <div class="ui bl" id="mode"><button type="button" aria-pressed="true" data-n="6">Featured</button>/<button type="button" aria-pressed="false" data-n="12">Full</button></div>
+  <div class="ui hint">Drag · Swipe · Scroll · ← →</div>
+  <button type="button" class="ui br">Newsletter</button>
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/curved-carousel.js"></script>
+</body>
+</html>
