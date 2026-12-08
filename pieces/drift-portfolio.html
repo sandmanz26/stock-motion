@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drift Portfolio · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #eeeeec; --ink: #111; --mute: #8a8a87; }
+    body { background: var(--bg); color: var(--ink); font-size: 14px; }
+
+    .scroller { position: relative; }
+    .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
+
+    /* left rail */
+    .rail {
+      position: absolute; left: 18px; top: 14px; display: flex; gap: 10px;
+      writing-mode: vertical-rl; transform: rotate(180deg); transform-origin: center;
+      height: 170px; align-items: flex-start;
+    }
+    .rail .logo { font: 900 44px/1 "Archivo", sans-serif; letter-spacing: -0.03em; }
+    .rail small { font-size: 12px; color: #444; }
+
+    .top { position: absolute; top: 18px; left: 0; right: 0; display: grid; grid-template-columns: 265px 1fr 1fr 1fr auto; padding-right: 28px; z-index: 5; }
+    .menu { grid-column: 2; }
+    .menu > span { color: var(--mute); }
+    .menu ul { list-style: none; margin: 36px 0 0; padding: 0; font: 500 32px/0.84 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: -0.02em; }
+    .menu li { filter: blur(3px); opacity: .75; transition: filter .35s, opacity .35s; cursor: pointer; }
+    .menu li.on, .menu li:hover { filter: none; opacity: 1; }
+    .menu li.on::before { content: "→ "; font-weight: 400; }
+    .menu ul:hover li.on:not(:hover) { filter: blur(3px); opacity: .75; }
+    .audio { color: var(--mute); }
+    .audio button { background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; padding: 0; }
+    .clock b { font-weight: 500; display: block; }
+    .clock span { color: var(--mute); }
+    .inq { color: var(--mute); }
+    .inq a { color: var(--ink); margin-left: 12px; }
+
+    /* 3D stream of project planes */
+    .stream { position: absolute; inset: 0; perspective: 1600px; perspective-origin: 50% 45%; z-index: 0; }
+    .plane {
+      position: absolute; left: 48%; top: 48%; width: 25vw; aspect-ratio: 4 / 3;
+      margin: calc(-25vw * 3 / 8) 0 0 -12.5vw; background: #ccc; overflow: hidden;
+      transform-style: preserve-3d; will-change: transform, opacity; cursor: pointer;
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.35);
+    }
+    .plane img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* meta block on the left */
+    .meta { position: absolute; left: 17px; top: 41vh; display: grid; grid-template-columns: 72px 170px 120px 1fr; row-gap: 56px; z-index: 3; width: 600px; }
+    .meta dt { color: var(--mute); }
+    .meta dd { margin: 0; line-height: 1.25; transition: opacity .3s, transform .3s; }
+    .meta.swap dd { opacity: 0; transform: translateY(6px); }
+
+    /* big counter */
+    .count { position: absolute; left: 265px; bottom: 38px; display: flex; align-items: flex-start; gap: 18px; }
+    /* white + difference reads as ink on the grey ground and inverts over a photo */
+    .count .lbl { color: var(--mute); margin-top: 12px; }
+    .digits { display: flex; font: 500 clamp(110px, 19vh, 220px)/0.85 "Archivo", sans-serif; letter-spacing: -0.06em; height: 0.85em; overflow: hidden; color: #fff; mix-blend-mode: difference; align-items: flex-start; }
+    .digit { display: flex; flex-direction: column; transition: transform .7s cubic-bezier(.7,0,.2,1); }
+    .digit span { height: 0.85em; }
+    .count .of { margin-top: 12px; margin-left: 90px; }
+
+    /* right column list */
+    .list { position: absolute; right: 9vw; top: 0; width: 340px; text-align: center; z-index: 3; will-change: transform; }
+    .item { height: 230px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; opacity: .22; transition: opacity .4s; cursor: pointer; }
+    .item.on { opacity: 1; }
+    .item small { color: #555; }
+    .item h3 { margin: 0; font: 500 25px/1 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+    .item i { width: 16px; height: 1.5px; background: currentColor; margin: 8px 0; }
+    .item p { margin: 0; line-height: 1.3; }
+
+    .swatches { position: absolute; right: 26px; top: 50%; display: flex; gap: 6px; z-index: 3; }
+    .swatches b { width: 20px; height: 20px; transition: background .5s; }
+
+    .foot { position: absolute; left: 17px; right: 28px; bottom: 30px; display: flex; justify-content: space-between; z-index: 4; pointer-events: none; }
+    .foot a { pointer-events: auto; text-decoration: underline; }
+    .bar { position: absolute; left: 0; bottom: 0; height: 26px; background: #858585; width: 0; z-index: 4; }
+
+    .note { position: absolute; left: 17px; top: 27vh; width: 220px; color: var(--mute); line-height: 1.45; z-index: 3; }
+    .note b { display: block; color: var(--ink); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+
+    @media (max-width: 1000px) {
+      .top { grid-template-columns: 90px 1fr auto; }
+      .audio, .clock, .inq { display: none; }
+      .menu ul { font-size: 24px; }
+      .meta, .note { display: none; }
+      .plane { width: 56vw; margin: calc(-56vw * 3 / 8) 0 0 -28vw; left: 50%; }
+      .list { right: 50%; transform: translateX(50%); width: 80vw; opacity: 0; pointer-events: none; }
+      .count { left: 17px; bottom: 60px; }
+      .count .of { margin-left: 20px; }
+      .swatches { top: auto; bottom: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="sm-back" href="../index.html" style="top:auto;bottom:64px;left:auto;right:20px">← Collection</a>
+
+  <div class="scroller" id="scroller">
+    <div class="stage" id="stage">
+      <div class="rail"><span class="logo">ARUNA©</span><small>copyright 2026</small><small>jakarta, id</small></div>
+
+      <div class="top">
+        <nav class="menu"><span>Menu</span>
+          <ul><li class="on">Work</li><li>About</li><li>Playground</li><li>Contact</li></ul>
+        </nav>
+        <div class="audio">Audio <button type="button" id="audio" aria-pressed="false">Off —</button></div>
+        <div class="clock"><b>Working globally</b><span id="clock">JKT</span></div>
+        <div class="inq">For inquiries<a href="#">hello@aruna.studio</a></div>
+      </div>
+
+      <div class="note"><b>Stock Motion · 04</b>Scroll and the project planes drift past in 3D. Scroll faster and they bend.</div>
+
+      <div class="stream" id="stream"></div>
+
+      <dl class="meta" id="meta">
+        <dt>Role</dt><dd id="mRole"></dd>
+        <dt>Launch</dt><dd id="mLaunch"></dd>
+        <dt></dt><dd></dd>
+        <dt>Recognition</dt><dd id="mRec"></dd>
+      </dl>
+
+      <div class="count">
+        <span class="lbl">Selected work</span>
+        <div class="digits" id="digits"></div>
+        <span class="of" id="of">/12</span>
+      </div>
+
+      <div class="list" id="list"></div>
+      <div class="swatches" id="swatches"><b></b><b></b><b></b></div>
+
+      <div class="foot"><span>Scroll</span><a href="#">’26 showreel ▶</a></div>
+      <div class="bar" id="bar"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/drift-portfolio.js"></script>
+</body>
+</html>
