@@ -10,6 +10,7 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 04 | [Drift Portfolio](pieces/drift-portfolio.html) | Project images drift on a 3D diagonal (`perspective`, `rotateX/Y`) and bend with scroll speed. A centred project list, details, colour swatches and a rolling counter (`mix-blend-mode: difference`) follow the scroll. |
 | 05 | [Drag Canvas](pieces/drag-canvas.html) | Endless wall of illustrated portraits with drag, inertia, wheel and arrow keys (recycled tile pool, so it never runs out). View switcher: Grid, List with hover preview, Gallery (native scroll-snap). Search dims non-matching tiles. |
 | 06 | [Curved Carousel](pieces/curved-carousel.html) | Cards sliced into strips and set on the inside of a CSS 3D cylinder, viewed from off-axis so the sides bend toward you. Drag/swipe/wheel/arrow keys with snapping, moving floor grid, Featured/Full toggle. |
+| 07 | [Gallery Room](pieces/gallery-room.html) | Camera stands inside a CSS 3D box lined with stills on all six faces. Drag, pointer, wheel or arrow keys to look around; the still nearest your line of sight lights up and drives the centred title. Optional ambient pad (Web Audio) on click. |
 
 ## Run locally
 
