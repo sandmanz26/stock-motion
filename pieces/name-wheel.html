@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Name Wheel · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,700&display=swap" />
+  <style>
+    :root { --bg: #344840; --cream: #eef0d9; }
+    body { background: var(--bg); color: var(--cream); }
+
+    .scroller { position: relative; }
+    .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
+
+    /* soft light leaking in from the edges, plus film grain */
+    .glow { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+    .glow.a { width: 260px; height: 700px; left: -60px; top: -10vh; background: rgba(222, 232, 196, .55); }
+    .glow.b { width: 320px; height: 520px; right: -160px; bottom: 6vh; background: rgba(200, 214, 190, .35); }
+    .glow.c { width: 520px; height: 520px; background: rgba(230, 236, 200, .1); transform: translate(-50%, -50%); transition: left .8s ease-out, top .8s ease-out; }
+    .grain { position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    header { position: absolute; inset: 0 0 auto 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 30px 48px; font-size: 15px; }
+    header .menu { display: flex; gap: 12px; align-items: center; }
+    header .menu i { width: 18px; height: 7px; border-top: 1.5px solid; border-bottom: 1.5px solid; }
+    header .logo { font: 400 36px/1 "Archivo", sans-serif; letter-spacing: -0.02em; }
+    header .logo em { font: italic 400 1.05em/1 "Instrument Serif", serif; }
+    header .chat { justify-self: end; text-decoration: none; }
+
+    .label { position: absolute; left: 80px; top: 50%; transform: translateY(-50%); font: italic 400 15px/1 "Instrument Serif", serif; color: rgba(238,240,217,.5); display: flex; gap: 10px; align-items: center; }
+    .label::before { content: ""; width: 16px; height: 1px; background: currentColor; }
+
+    .wheel { position: absolute; inset: 0; }
+    .name {
+      position: absolute; left: 0; top: 0; white-space: nowrap; cursor: pointer;
+      font: 600 clamp(40px, 5.6vw, 92px)/1 "Archivo", sans-serif; letter-spacing: -0.03em;
+      transform-origin: 0 50%; will-change: transform, opacity, filter;
+    }
+
+    .side { position: absolute; left: 58vw; right: 48px; top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: start; }
+    .side h2 { margin: 0; font: italic 700 clamp(26px, 2.4vw, 40px)/1 "Archivo", sans-serif; letter-spacing: -0.02em; transition: opacity .3s, transform .3s; }
+    .side p { margin: 0; font-size: 19px; line-height: 1.4; color: rgba(238,240,217,.75); transition: opacity .3s .05s, transform .3s .05s; }
+    .side small { display: block; margin-top: 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: rgba(238,240,217,.45); }
+    .side.swap h2, .side.swap p { opacity: 0; transform: translateY(8px); }
+
+    .count { position: absolute; right: 48px; bottom: 34px; font-size: 13px; letter-spacing: .1em; color: rgba(238,240,217,.55); font-variant-numeric: tabular-nums; }
+    .bar { position: absolute; left: 0; bottom: 0; height: 12px; background: rgba(238,240,217,.25); width: 0; }
+
+    .sm-back { top: auto; bottom: 34px; left: 48px; background: rgba(0,0,0,.25); }
+
+    @media (max-width: 860px) {
+      header { padding: 20px; }
+      header .logo { font-size: 26px; }
+      .label { display: none; }
+      .side { left: 20px; right: 20px; top: auto; bottom: 90px; transform: none; grid-template-columns: 1fr; gap: 12px; }
+      .side p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroller" id="scroller">
+    <div class="stage" id="stage">
+      <div class="glow a"></div>
+      <div class="glow b"></div>
+      <div class="glow c" id="glow"></div>
+
+      <header>
+        <span class="menu"><i></i>Menu</span>
+        <span class="logo">other<em>wise</em></span>
+        <a class="chat" href="#">Let’s chat →</a>
+      </header>
+
+      <span class="label">They trust us</span>
+      <div class="wheel" id="wheel"></div>
+
+      <div class="side" id="side">
+        <h2 id="sName"></h2>
+        <div><p id="sText"></p><small id="sMeta"></small></div>
+      </div>
+
+      <div class="count" id="count"></div>
+      <div class="bar" id="bar"></div>
+      <div class="grain"></div>
+    </div>
+  </div>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/name-wheel.js"></script>
+</body>
+</html>
