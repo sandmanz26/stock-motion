@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stacked Cards · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    body { background: #eef1ec; color: #10231b; }
+    .intro { min-height: 78vh; display: flex; align-items: flex-end; padding: 120px 4vw 9vh; }
+    .intro h1 { margin: 0; max-width: 12em; font: 700 clamp(42px, 7.6vw, 124px)/.96 "Archivo", sans-serif; letter-spacing: -.045em; }
+    .deck { padding: 0 2vw; --top: max(76px, 9vh); --h: min(80vh, 100dvh - var(--top) - 56px); }
+    .card { position: sticky; top: calc(var(--top) + var(--i) * 12px); height: var(--h); margin-bottom: 16vh; display: grid; grid-template-columns: 1fr 1.15fr; overflow: hidden; border-radius: 18px; transform-origin: 50% 0; will-change: transform; }
+    .card:last-child { margin-bottom: 0; }
+    .card .txt { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 3vw, 48px); min-width: 0; }
+    .card h2 { margin: 0; font: 700 clamp(34px, 5.6vw, 92px)/.95 "Archivo", sans-serif; letter-spacing: -.045em; }
+    .card p { margin: 0; max-width: 36ch; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.45; }
+    .card figure { margin: 0; overflow: hidden; min-height: 0; }
+    .card img { width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+    .outro { padding: 22vh 4vw 14vh; font: 600 clamp(26px, 3.4vw, 54px)/1.1 "Archivo", sans-serif; letter-spacing: -.03em; }
+    .outro p { margin: 0; max-width: 20em; }
+    @media (max-width: 800px) and (orientation: portrait) {
+      .deck { padding: 0 12px; }
+      .card { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+      .card .txt { gap: 14px; }
+      .card h2 { font-size: 11vw; }
+      .intro { padding-left: 20px; padding-right: 20px; }
+      .outro { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-height: 500px) { .deck { --h: calc(100dvh - 100px); } .card { top: calc(76px + var(--i) * 5px); } .card h2 { font-size: 34px; } .card p { font-size: 15px; } }
+  </style>
+</head>
+<body>
+  <section class="intro"><h1>Public places people choose to stay in</h1></section>
+  <section class="deck" id="deck"></section>
+  <section class="outro"><p>Four services, one team, from the first site walk to the last bench.</p></section>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/stacked-cards.js"></script>
+</body>
+</html>

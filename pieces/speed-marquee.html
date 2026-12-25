@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speed Marquee · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #23104f; --a: #ff7a59; --b: #ffe08a; --c: #9be7d8; }
+    html, body { height: 100%; }
+    body { background: var(--bg); color: var(--b); overflow: hidden; }
+    .stage { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.5vh; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
+    .stage.dragging { cursor: grabbing; }
+    .row { --fs: min(23vh, 30vw); height: calc(var(--fs) * 1.02); white-space: nowrap; }
+    .row:nth-child(1) { color: var(--a); }
+    .row:nth-child(2) { color: var(--b); }
+    .row:nth-child(3) { color: var(--c); }
+    .track { display: inline-flex; will-change: transform; }
+    .unit { display: inline-flex; align-items: center; font: 800 var(--fs)/1 "Archivo", sans-serif; font-stretch: 80%; letter-spacing: -.045em; }
+    .unit span { padding: 0 .14em 0 .08em; }
+    .unit img { height: .7em; width: 1.15em; max-width: none; object-fit: cover; border-radius: .35em; pointer-events: none; }
+    .info { position: fixed; left: 20px; right: 20px; bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: 16px; line-height: 1.4; pointer-events: none; }
+    .info h1 { font: inherit; margin: 0; max-width: 30ch; }
+    .info button { pointer-events: auto; min-width: 96px; height: 46px; border: 0; border-radius: 6px; background: var(--b); color: var(--bg); font: 600 15px/1 "Archivo", sans-serif; cursor: pointer; }
+    .info button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (max-height: 500px) { .row { --fs: 20vh; } .stage { padding: 60px 0 66px; box-sizing: border-box; gap: 0; } .info { bottom: 12px; font-size: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div></div>
+  <div class="info">
+    <h1>Pasar Senja, a night market of food, records and repairs. Drag or scroll to push the signs.</h1>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+  </div>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/speed-marquee.js"></script>
+</body>
+</html>

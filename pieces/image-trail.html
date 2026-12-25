@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image Trail · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    html, body { height: 100%; }
+    body { background: #fff; color: #000; overflow: hidden; }
+    .stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; isolation: isolate; background: #fff; }
+    .drop { position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); overflow: hidden; opacity: 0; will-change: transform, opacity; --size: clamp(120px, 17vw, 260px); }
+    .drop img { width: 100%; height: 100%; object-fit: cover; }
+    /* white + difference: black on the page, inverted over a picture */
+    h1 { position: absolute; z-index: 1000; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; font: 800 min(17vw, 34vh)/.82 "Archivo", sans-serif; letter-spacing: -.06em; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+    .note { position: absolute; z-index: 1000; left: 20px; right: 20px; bottom: 24px; margin: 0; text-align: center; font-size: 16px; line-height: 1.4; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+    @media (max-width: 700px) and (orientation: portrait) { h1 { font-size: 25vw; } }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <h1>Faces<br>we drew</h1>
+    <p class="note">Move your pointer or finger across the page.</p>
+  </div>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/image-trail.js"></script>
+</body>
+</html>

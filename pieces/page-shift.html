@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page Shift · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #e9e6f4; --ink: #1a1440; }
+    body { background: var(--bg); color: var(--ink); }
+    .home { padding: 96px 3vw 10vh; }
+    .home header { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 6vh; }
+    .home h1 { margin: 0; font: 700 clamp(56px, 11vw, 180px)/.84 "Archivo", sans-serif; letter-spacing: -.055em; }
+    .home header p { margin: 0; max-width: 28ch; font-size: 17px; line-height: 1.45; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2vw; align-items: end; }
+    .tile { grid-column: span 4; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 600 clamp(18px, 1.6vw, 26px)/1.1 "Archivo", sans-serif; letter-spacing: -.02em; transition: opacity .45s, transform .6s cubic-bezier(.7,0,.2,1); }
+    .tile:nth-child(1), .tile:nth-child(6) { grid-column: span 6; }
+    .tile:nth-child(2), .tile:nth-child(5) { grid-column: span 3; }
+    .tile:nth-child(3), .tile:nth-child(4) { grid-column: span 3; }
+    .tile:nth-child(6) { order: 3; }
+    .tile:nth-child(4), .tile:nth-child(5) { order: 2; }
+    .tile .im { display: block; overflow: hidden; border-radius: 6px; aspect-ratio: 3 / 4; margin-bottom: 12px; }
+    .tile:nth-child(1) .im, .tile:nth-child(6) .im { aspect-ratio: 3 / 2; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+    .tile:hover img { transform: scale(1.04); }
+    .tile:focus-visible, .bar button:focus-visible, .next:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .away .tile { opacity: 0; transform: translateY(30px); }
+    .away .tile.picked { transition: none; transform: none; }
+    .home header { transition: opacity .4s; }
+    .away .home header { opacity: 0; }
+
+    .fly { position: fixed; z-index: 40; margin: 0; overflow: hidden; }
+    .fly img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail { position: fixed; inset: 0; z-index: 30; overflow-y: auto; visibility: hidden; background: var(--tint); color: var(--deep); }
+    .detail.on { visibility: visible; }
+    .detail .hero { height: 66vh; height: 66dvh; overflow: hidden; }
+    .detail .hero img { width: 100%; height: 100%; object-fit: cover; }
+    .detail h2 { margin: 0; padding: .16em 3vw 0; font: 700 clamp(48px, 12vw, 200px)/.92 "Archivo", sans-serif; letter-spacing: -.055em; overflow: hidden; display: flex; flex-wrap: wrap; }
+    .detail h2 span { white-space: pre; transform: translateY(110%); }
+    .detail.in h2 span { transform: none; transition: transform .8s cubic-bezier(.2,.8,.15,1) calc(var(--i) * 28ms); }
+    .detail .body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; padding: 5vh 3vw 12vh; opacity: 0; }
+    .detail.in .body { opacity: 1; transition: opacity .6s .35s; }
+    .detail p { margin: 0; max-width: 40ch; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.42; }
+    .next { justify-self: end; align-self: end; border: 0; border-radius: 6px; padding: 0 24px; min-height: 54px; background: var(--deep); color: var(--tint); font: 600 17px/1.1 "Archivo", sans-serif; cursor: pointer; }
+    .bar { position: fixed; z-index: 50; top: 20px; right: 20px; visibility: hidden; }
+    .detail.in .bar { visibility: visible; }
+    .bar button { height: 46px; padding: 0 20px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font: 600 15px/1 "Archivo", sans-serif; cursor: pointer; }
+    @media (max-width: 760px) {
+      .home { padding-left: 16px; padding-right: 16px; }
+      .home header { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .home h1 { font-size: 21vw; }
+      .grid { gap: 22px 12px; }
+      .tile:nth-child(n) { grid-column: span 6; }
+      .tile:nth-child(1), .tile:nth-child(6) { grid-column: span 12; }
+      .detail .hero { height: 54dvh; }
+      .detail h2 { font-size: 16vw; padding-left: 16px; padding-right: 16px; }
+      .detail .body { grid-template-columns: 1fr; gap: 30px; padding-left: 16px; padding-right: 16px; }
+      .next { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="home" id="home">
+    <header><h1>Print<br>room</h1><p>Six photographs in small editions. Pick one and it becomes the page.</p></header>
+    <div class="grid" id="grid"></div>
+  </main>
+  <article class="detail" id="detail" aria-live="polite">
+    <div class="bar"><button type="button" id="back">All prints</button></div>
+    <div class="hero" id="hero"><img id="dImg" alt="" /></div>
+    <h2 id="dTitle"></h2>
+    <div class="body"><p id="dText"></p><button type="button" class="next" id="next"></button></div>
+  </article>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/page-shift.js"></script>
+</body>
+</html>

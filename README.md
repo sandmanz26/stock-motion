@@ -16,6 +16,12 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 10 | [Folder Stack](pieces/folder-stack.html) | Photo wall with per-column parallax. Scrolling flies each photo on an arc into a folder, then the front flap closes (`rotateX`). The filed stack has pointer parallax. |
 | 11 | [Intro Loader](pieces/intro-loader.html) | Counter tied to real image loading, photos flicking through a small window that opens into the hero (`clip-path: inset`). Replay button; skipped for reduced motion. |
 | 12 | [Footer Reveal](pieces/footer-reveal.html) | Sticky footer uncovered by the page above it. SVG block letters grow with scroll (`scaleY`) and widen near the pointer (`flex-grow`), with an idle wave on touch. |
+| 13 | [Curtain Menu](pieces/curtain-menu.html) | Overlay of staggered `scaleY` strips, links rising from a mask, scramble on hover, picture wipe (`clip-path`) that follows list direction. Escape closes. |
+| 14 | [Stacked Cards](pieces/stacked-cards.html) | `position: sticky` cards; depth from scroll sets scale, tilt and brightness of the ones below. Image parallax inside each card. |
+| 15 | [Speed Marquee](pieces/speed-marquee.html) | Looping rows with drag and wheel momentum; speed drives `skewX`. Pause button, and starts paused for reduced motion. |
+| 16 | [Side Track](pieces/side-track.html) | Pinned horizontal scroll, one pixel for one pixel. SVG road drawn with `stroke-dashoffset`, a dot riding it, and image parallax. |
+| 17 | [Image Trail](pieces/image-trail.html) | Recycled pool of images dropped along the pointer path (Web Animations), headline in `mix-blend-mode: difference`. Idle loop when untouched; static layout for reduced motion. |
+| 18 | [Page Shift](pieces/page-shift.html) | Shared-element transition from grid to page and back, with a wipe between pages. Uses the History API, so links and Back work. |
 
 ## Run locally
 
