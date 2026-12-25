@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Folder Stack · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #dce4ea; --ink: #14202b; --folder: #ff6a2b; --folder-dark: #e2541a; }
+    body { background: var(--bg); color: var(--ink); }
+    .scroller { height: 480vh; position: relative; }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+
+    .pic { position: absolute; left: 0; top: 0; margin: 0; overflow: hidden; border-radius: 6px; will-change: transform; background: #c3ced6; }
+    .pic img { width: 100%; height: 100%; object-fit: cover; }
+
+    .folder { position: absolute; left: 0; top: 0; will-change: transform; }
+    .back { z-index: 5; }
+    .back::before { content: ""; position: absolute; left: 0; top: -9%; width: 38%; height: 20%; background: var(--folder-dark); border-radius: 14px 14px 0 0; }
+    .back::after { content: ""; position: absolute; inset: 0; background: var(--folder-dark); border-radius: 0 14px 14px 14px; }
+    .front { z-index: 60; background: var(--folder); border-radius: 14px; transform-origin: 50% 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 6% 6% 5%; color: #2b0f02; }
+    .front b { font: 800 clamp(26px, 4vw, 60px)/.9 "Archivo", sans-serif; letter-spacing: -.035em; }
+    .front div { display: flex; justify-content: space-between; font-size: clamp(12px, 1.1vw, 15px); font-variant-numeric: tabular-nums; }
+
+    .end { position: absolute; left: 0; right: 0; top: 11vh; text-align: center; padding: 0 20px; z-index: 2; will-change: transform, opacity; }
+    .end h1 { margin: 0; font: 800 clamp(34px, 6vw, 92px)/.95 "Archivo", sans-serif; letter-spacing: -.04em; }
+    .end p { margin: 14px auto 0; max-width: 34ch; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: #465562; }
+    .sm-back { z-index: 100; }
+    @media (max-width: 700px) and (orientation: portrait) { .end { top: 88px; } }
+    @media (max-height: 500px) { .end { top: 8px; } .end h1 { font-size: 28px; } .end p { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="scroller" id="scroller">
+    <div class="stage" id="stage">
+      <div class="end" id="end">
+        <h1>Filed for the season</h1>
+        <p>A year of shoots, tidied into one place. Scroll back up to spread them out again.</p>
+      </div>
+      <div class="folder back" id="back"></div>
+      <div id="pics"></div>
+      <div class="folder front" id="front"><b>Field work</b><div><span>Studio Lontar</span><span id="count">0 / 12</span></div></div>
+    </div>
+  </div>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/folder-stack.js"></script>
+</body>
+</html>

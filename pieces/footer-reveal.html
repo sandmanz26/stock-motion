@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Footer Reveal · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --page: #f6f2f4; --foot: #5b1230; --pink: #ffb3cf; }
+    body { background: var(--foot); color: #2b0d1a; }
+    main { position: relative; z-index: 2; background: var(--page); min-height: 150vh; padding: 22vh 4vw 16vh; border-radius: 0 0 32px 32px; }
+    main h1 { margin: 0; max-width: 11em; font: 700 clamp(40px, 7.4vw, 120px)/.98 "Archivo", sans-serif; letter-spacing: -.04em; }
+    .duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; margin-top: 14vh; align-items: end; }
+    .duo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+    .duo p { margin: 0; max-width: 34ch; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.45; }
+
+    /* the footer waits underneath; the page slides off it */
+    footer { position: sticky; bottom: 0; z-index: 1; height: 100vh; height: 100dvh; overflow: hidden; color: var(--pink); display: flex; flex-direction: column; justify-content: space-between; padding: 90px 4vw 2vh; }
+    .links { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; font-size: 17px; line-height: 1.4; }
+    .links a { display: block; padding: 6px 0; text-decoration: none; width: max-content; }
+    .links a:hover, .links a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
+    .links .big { font: 600 clamp(24px, 3vw, 46px)/1.1 "Archivo", sans-serif; letter-spacing: -.03em; }
+    .word { display: flex; height: 52vh; align-items: flex-end; touch-action: pan-y; user-select: none; }
+    .word span { flex: 1 1 0; min-width: 0; height: 100%; position: relative; will-change: flex-grow; }
+    .word svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; will-change: transform; }
+    .word path { fill: var(--pink); }
+    @media (max-width: 700px) {
+      .duo { grid-template-columns: 1fr; }
+      .links { grid-template-columns: 1fr 1fr; font-size: 16px; }
+      .links .big { grid-column: 1 / -1; }
+      .word { height: 42vh; }
+    }
+    @media (max-height: 500px) { footer { padding-top: 72px; } .links { font-size: 14px; line-height: 1.2; } .links .big { font-size: 22px; } .word { height: 42vh; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>We dye cloth slowly, with roots, bark and rain.</h1>
+    <div class="duo">
+      <img src="../assets/img/pf-satin.webp" alt="Folds of dyed satin" />
+      <p>Every length is dipped by hand and dried in the open. Keep scrolling to lift the page off its footer.</p>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="links">
+      <a class="big" href="#">hello@luma.example</a>
+      <div><a href="#">Cloth</a><a href="#">Dye garden</a><a href="#">Visits</a></div>
+      <div><a href="#">Instagram</a><a href="#">Stockists</a><a href="#">Care guide</a></div>
+    </div>
+    <div class="word" id="word" role="img" aria-label="Luma"></div>
+  </footer>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/footer-reveal.js"></script>
+</body>
+</html>

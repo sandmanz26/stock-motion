@@ -13,6 +13,9 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 07 | [Gallery Room](pieces/gallery-room.html) | Camera stands inside a CSS 3D box lined with stills on all six faces. Drag, pointer, wheel or arrow keys to look around; the still nearest your line of sight lights up and drives the centred title. Optional ambient pad (Web Audio) on click. |
 | 08 | [Name Wheel](pieces/name-wheel.html) | Client names placed on the rim of a wheel whose hub is off-screen left; scroll turns it. Active name sharpens, others dim and blur; details swap on the right. Pointer-following glow and grain. |
 | 09 | [Middle Progress](pieces/middle-progress.html) | Sticky full-screen sections that wipe up (`clip-path`) with a slow zoom. A line across the middle of the viewport is the progress bar, with section ticks, rolling number and label, accent-coloured tag, headline and catalogue card. |
+| 10 | [Folder Stack](pieces/folder-stack.html) | Photo wall with per-column parallax. Scrolling flies each photo on an arc into a folder, then the front flap closes (`rotateX`). The filed stack has pointer parallax. |
+| 11 | [Intro Loader](pieces/intro-loader.html) | Counter tied to real image loading, photos flicking through a small window that opens into the hero (`clip-path: inset`). Replay button; skipped for reduced motion. |
+| 12 | [Footer Reveal](pieces/footer-reveal.html) | Sticky footer uncovered by the page above it. SVG block letters grow with scroll (`scaleY`) and widen near the pointer (`flex-grow`), with an idle wave on touch. |
 
 ## Run locally
 
