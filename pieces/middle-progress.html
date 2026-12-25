@@ -72,6 +72,31 @@
       .card .cover svg { width: 46px; height: 46px; }
       .sm-back { bottom: auto; top: 76px; left: 18px; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 900px) {
+      .stage { height: 100dvh; }
+      nav .lang { padding: 14px 0; margin-top: -14px; margin-bottom: -14px; }
+    }
+    @media (max-width: 480px) { h1 { font-size: 8vw; white-space: nowrap; } }
+    @media (max-width: 380px), (max-width: 900px) and (max-height: 680px) {
+      h1 { font-size: 24px; top: 24px; white-space: nowrap; }
+      .cta { top: 116px; font-size: 13px; }
+      .cta i { width: 44px; height: 44px; border-radius: 12px; }
+      .cta span { height: 44px; padding: 0 16px; border-radius: 12px; }
+      .pill { font-size: 16px; bottom: 14px; }
+      .card { padding: 8px 14px; align-items: center; grid-template-columns: 1fr 44px; }
+      .card b { font-size: 16px; }
+      .card b br, .card small { display: none; }
+      .card .cover { height: 48px; padding: 6px; }
+      .card .cover svg { width: 30px; height: 30px; }
+      .explore { bottom: 96px; font-size: 15px; }
+    }
+    @media (max-height: 500px) {
+      .index, .explore { display: none; }
+      .card { left: auto; right: 16px; width: 260px; }
+      .sm-back { top: 18px; bottom: auto; left: auto; right: 90px; }
+    }
   </style>
 </head>
 <body>

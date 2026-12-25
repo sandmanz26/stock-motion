@@ -55,6 +55,17 @@
     @media (max-width: 760px) {
       .hint { display: none; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1000px) {
+      .ui.tr, .ui.br, .bl button { padding: 14px 0; margin: -14px 0; }
+    }
+    @media (max-height: 500px) {
+      .hint { display: none; }
+      .tl, .tr { top: 20px; }
+      .bl, .br { bottom: 24px; }
+      .sm-back { left: 50%; bottom: 12px; transform: translateX(-50%); }
+    }
   </style>
 </head>
 <body>

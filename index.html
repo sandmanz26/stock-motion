@@ -39,6 +39,17 @@
       .list .desc { grid-column: 2; }
       .list .thumb { grid-column: 2; width: 100%; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 860px) {
+      header { padding: 7vh 20px 4vh; }
+      .list { padding: 0 20px 8vh; }
+      footer { padding: 0 20px 30px; }
+    }
+    @media (min-width: 560px) and (max-width: 860px) {
+      .list a { grid-template-columns: 40px 1fr 220px; row-gap: 10px; }
+      .list .thumb { grid-column: 3; grid-row: 1 / span 2; width: 220px; }
+    }
   </style>
 </head>
 <body>

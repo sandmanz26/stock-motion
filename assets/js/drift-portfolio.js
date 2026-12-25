@@ -98,7 +98,7 @@
 
     const W = innerWidth;
     const H = innerHeight;
-    const mobile = W < 1000;
+    const mobile = W <= 1200;
     planes.forEach((el, i) => {
       const d = i - pos;
       const ad = Math.abs(d);
@@ -123,7 +123,12 @@
 
     // right list keeps the active item centred
     const ih = items[0].offsetHeight;
-    list.style.transform = `${mobile ? "translateX(50%) " : ""}translateY(${H / 2 - ih / 2 - pos * ih}px)`;
+    const beside = mobile && H <= 500; // short screens: name sits beside the image
+    const mid = mobile && !beside ? H * 0.48 + planes[0].offsetHeight / 2 + 44 : H / 2;
+    list.style.transform = `${mobile && !beside ? "translateX(50%) " : ""}translateY(${mid - ih / 2 - pos * ih}px)`;
+
+    // small screens: the name steps aside while two images pass each other
+    list.style.opacity = mobile ? String(Math.max(0, Math.min(1, 2 - Math.abs(pos - Math.round(pos)) * 5))) : "";
 
     setActive(Math.round(pos));
     requestAnimationFrame(frame);

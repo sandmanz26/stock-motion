@@ -80,16 +80,30 @@
     .note { position: absolute; left: 17px; top: 27vh; width: 220px; color: var(--mute); line-height: 1.45; z-index: 3; }
     .note b { display: block; color: var(--ink); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
 
-    @media (max-width: 1000px) {
+    /* ---- responsive ---- */
+    @media (max-width: 1200px) {
+      .stage { height: 100dvh; --pw: min(56vw, 62vh); }
       .top { grid-template-columns: 90px 1fr auto; }
-      .audio, .clock, .inq { display: none; }
+      .audio, .clock, .inq, .meta, .note { display: none; }
       .menu ul { font-size: 24px; }
-      .meta, .note { display: none; }
-      .plane { width: 56vw; margin: calc(-56vw * 3 / 8) 0 0 -28vw; left: 50%; }
-      .list { right: 50%; transform: translateX(50%); width: 80vw; opacity: 0; pointer-events: none; }
+      .menu li { padding: 5px 0; }
+      .plane { left: 50%; width: var(--pw); margin: calc(var(--pw) * -3 / 8) 0 0 calc(var(--pw) / -2); }
+      /* only the active project's name shows, under its image */
+      .list { right: 50%; width: min(80vw, 420px); pointer-events: none; }
+      .item, .item.on { height: 110px; gap: 4px; }
+      .item { opacity: 0; }
+      .item i, .item p { display: none; }
       .count { left: 17px; bottom: 60px; }
-      .count .of { margin-left: 20px; }
+      .count .of { margin-left: 0; }
+      .digits { font-size: clamp(80px, 13vh, 150px); }
       .swatches { top: auto; bottom: 70px; }
+      .sm-back { top: 16px !important; right: 16px !important; bottom: auto !important; }
+    }
+    @media (max-width: 420px) { .count .lbl { width: 60px; } }
+    @media (max-height: 500px) and (max-width: 1200px) {
+      .list { right: 20px; width: 230px; }
+      .count { bottom: 50px; }
+      .digits { font-size: 80px; }
     }
   </style>
 </head>

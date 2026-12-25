@@ -56,6 +56,23 @@
       .side { left: 20px; right: 20px; top: auto; bottom: 90px; transform: none; grid-template-columns: 1fr; gap: 12px; }
       .side p { font-size: 15px; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 860px) {
+      .stage { height: 100dvh; }
+      .sm-back { left: 20px; bottom: 24px; }
+      .count { right: 20px; }
+      header .chat { padding: 14px 0; margin: -14px 0; }
+      /* names fade out before they reach the header and the text */
+      .wheel { -webkit-mask-image: linear-gradient(transparent 60px, #000 110px, #000 calc(100% - 320px), transparent calc(100% - 220px)); mask-image: linear-gradient(transparent 60px, #000 110px, #000 calc(100% - 320px), transparent calc(100% - 220px)); }
+    }
+    @media (max-width: 380px) { header .menu { font-size: 0; gap: 0; } }
+    @media (max-height: 500px) {
+      .side { left: 50vw; right: 24px; top: 50%; bottom: auto; transform: translateY(-50%); grid-template-columns: 1fr; gap: 10px; }
+      .side p { font-size: 16px; }
+      .label { display: none; }
+      .wheel { -webkit-mask-image: linear-gradient(transparent 50px, #000 100px, #000 60%, transparent calc(100% - 60px)); mask-image: linear-gradient(transparent 50px, #000 100px, #000 60%, transparent calc(100% - 60px)); }
+    }
   </style>
 </head>
 <body>

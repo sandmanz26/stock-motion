@@ -87,6 +87,37 @@
       .timeline .label { min-width: 150px; }
       .intro { display: none; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1000px) {
+      .stage { height: 100dvh; }
+      .intro { display: none; }
+      .tip { font-size: 14px; padding: 10px 16px; }
+      .cta { margin-bottom: 14px; }
+      .cta a { height: 48px; padding: 0 22px; font-size: 16px; white-space: nowrap; }
+      .cta a + a { width: 56px; }
+    }
+    @media (max-width: 1000px) and (orientation: portrait) {
+      :root { --pw: 1.7vw; }
+      .headline { top: 78px; font-size: min(17vh, 22vw); }
+      .center { top: calc(88px + 38vw); }
+      .center p { font-size: clamp(14px, 2vh, 22px); }
+      .timeline { right: 50%; transform: translateX(50%); bottom: 16px; width: max-content; max-width: calc(100vw - 32px); gap: 12px; }
+      .timeline .label { min-width: 0; }
+    }
+    @media (max-width: 1000px) and (max-height: 640px) and (orientation: portrait) {
+      :root { --pw: 1.2vw; }
+      .center p { font-size: 13px; }
+    }
+    /* the timeline already names the photo, so phones skip the floating label */
+    @media (max-width: 760px) and (orientation: portrait) { .tip { display: none; } }
+    @media (max-height: 500px) {
+      :root { --pw: .7vw; }
+      .headline { font-size: 58px; }
+      .center p { font-size: 13px; }
+      .timeline { right: 12px; transform: none; bottom: 12px; padding: 9px 14px; }
+      .timeline .label { min-width: 0; }
+    }
   </style>
 </head>
 <body>

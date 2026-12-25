@@ -98,6 +98,17 @@
       .bar .left, .bar .right { justify-content: space-between; }
       .hero-serif { top: auto; bottom: 34vh; right: 6vw; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 760px) and (orientation: portrait) { .hero-title { font-size: min(15vh, 24vw); } }
+    @media (max-width: 1000px) { .stage { height: 100dvh; } }
+    @media (max-height: 500px) {
+      .hero-title { top: 60px; font-size: 56px; }
+      .hero-serif { top: 60px; bottom: auto; font-size: 38px; }
+      .bar { grid-template-columns: 1fr auto 1fr; padding: 14px 20px; gap: 12px; }
+      .bar .left .muted { display: none; }
+      .caption { bottom: 16px; left: 20px; }
+    }
   </style>
 </head>
 <body>

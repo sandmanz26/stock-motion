@@ -59,6 +59,31 @@
       .hint { display: none; }
       .audio { right: 16px; bottom: 120px; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1240px) { .hint { display: none; } }
+    @media (max-width: 1000px) {
+      .brand { white-space: nowrap; }
+      .feature .more, nav a, .sheet button { padding: 10px 0; }
+      .audio { padding: 9px; margin: -9px; }
+    }
+    @media (max-width: 760px) { .brand { top: 72px; } }
+    @media (max-height: 500px) {
+      .brand { top: 14px; }
+      .brand b { font-size: 18px; }
+      .brand span { font-size: 11px; }
+      .feature .more { margin-bottom: 9vh; font-size: 13px; }
+      .feature h1 { font-size: 22px; margin-bottom: 6px; }
+      .feature p { font-size: 11px; }
+      nav { bottom: 8px; display: flex; align-items: baseline; }
+      nav div + div { margin-top: 0; }
+      nav a { font-size: 15px; }
+      nav small { font-size: 10px; margin: 0 8px; }
+      .audio { right: 24px; bottom: 20px; }
+      .sheet { overflow-y: auto; padding: 16px 0; }
+      .sheet img { width: auto; height: 42vh; margin: 0 auto 12px; }
+      .sheet p { margin-bottom: 10px; }
+    }
   </style>
 </head>
 <body>

@@ -9,6 +9,9 @@
     { img: "word-coffee.webp", cx: 89, cy: 26, w: 11, ar: "3 / 4", rot: 2, depth: 1.1, year: 2026, label: "Still roasting every morning" },
   ];
 
+  // portrait screens: [x in %, y as a fraction of the space below the text]
+  const tall = [[50, 0.72], [18, 0.14], [82, 0.56], [50, 0.24], [17, 0.6], [83, 0.14]];
+
   const NS = "http://www.w3.org/2000/svg";
   const scroller = document.getElementById("scroller");
   const stage = document.getElementById("stage");
@@ -29,7 +32,7 @@
   const cards = photos.map((ph, i) => {
     const f = document.createElement("figure");
     f.className = "photo" + (ph.hero ? " hero-shot" : "");
-    f.style.width = `${ph.w}vw`;
+    f.style.width = `calc(${ph.w} * var(--pw, 1vw))`;
     f.style.aspectRatio = ph.ar;
     f.innerHTML = `<img src="../assets/img/${ph.img}" alt="${ph.year}: ${ph.label}" />`;
     f.addEventListener("mouseenter", () => setHover(i));
@@ -81,7 +84,8 @@
     const intro = 0.3 + 0.7 * ease(range(p, 0, 0.14));
     progress.style.width = `${p * 100}%`;
 
-    headline.style.transform = `translate(-50%, ${-p * 14}vh)`;
+    const portrait = W <= 1000 && H > W;
+    headline.style.transform = `translate(-50%, ${portrait ? 0 : -p * 14}vh)`;
 
     // step through the timeline after the intro
     step = Math.min(photos.length - 1, Math.floor(range(p, 0.14, 0.98) * photos.length));
@@ -90,12 +94,16 @@
     tlYear.textContent = photos[active].year;
     tlLabel.textContent = photos[active].label;
 
+    const below = center.offsetTop + center.offsetHeight + 24;
+
     // place cards
     const centres = photos.map((ph, i) => {
+      const cx = portrait ? tall[i][0] : ph.cx;
+      const cy = portrait ? ((below + tall[i][1] * (H - below - 60)) / H) * 100 : ph.cy;
       const spread = 1 + (1 - intro) * 0.45; // cards drift in from the edges
-      let x = (50 + (ph.cx - 50) * spread) / 100 * W;
-      let y = (45 + (ph.cy - 45) * spread) / 100 * H;
-      y += (0.5 - p) * ph.depth * H * 0.16;
+      let x = (50 + (cx - 50) * spread) / 100 * W;
+      let y = (45 + (cy - 45) * spread) / 100 * H;
+      y += (0.5 - p) * ph.depth * H * (portrait ? 0.03 : H <= 500 ? 0.06 : 0.16);
       x += Math.sin(p * Math.PI * 2 + i) * ph.depth * 6;
       const isActive = i === active;
       const s = (0.88 + intro * 0.12) * (isActive && !ph.hero ? 1.08 : 1);
@@ -145,7 +153,9 @@
     if (hover >= 0 || p > 0.14) {
       const c = cards[active].getBoundingClientRect();
       tip.textContent = photos[active].label;
-      tip.style.left = `${c.left - sr.left + c.width / 2}px`;
+      const half = tip.offsetWidth / 2 + 12; // keep the label on screen
+      const tx = c.left - sr.left + c.width / 2;
+      tip.style.left = `${Math.max(half, Math.min(W - half, tx))}px`;
       tip.style.top = `${c.top - sr.top}px`;
       tip.classList.toggle("on", !photos[active].hero || hover >= 0);
     } else {

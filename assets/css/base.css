@@ -65,6 +65,13 @@ a {
   pointer-events: none;
 }
 
+/* finger-sized target on touch screens */
+@media (pointer: coarse) {
+  .sm-back {
+    padding: 14px 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

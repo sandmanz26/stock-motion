@@ -51,7 +51,7 @@
     $("ctaIcon").innerHTML = icons[s.icon];
     $("ctaIcon").firstChild.setAttribute("width", "26");
     $("ctaText").textContent = s.cta;
-    $("cardTitle").innerHTML = s.card.replace(" ", "<br>");
+    $("cardTitle").innerHTML = s.card.replace(" ", " <br>");
     $("cover").innerHTML = icons[s.icon];
     // headline: lines drop out, then the new lines rise in
     title.classList.remove("in");

@@ -91,6 +91,32 @@
       .detail { grid-template-columns: 1fr; padding: 70px 20px 20px; overflow-y: auto; align-items: start; }
       #list td:nth-child(4), #list th:nth-child(4) { display: none; }
     }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1200px) {
+      header > *, .lang { background: rgba(255,255,255,.92); box-shadow: 0 0 0 6px rgba(255,255,255,.92); }
+      header .filter { justify-self: start; padding-left: 0; margin-left: 32px; }
+      .hint { background: rgba(255,255,255,.92); }
+      header .views button, header .search button, .lang button, .gnav button, .detail .close { padding: 12px 4px; margin: -12px -4px; }
+    }
+    @media (max-width: 760px) {
+      header .filter { margin-left: 0; }
+      #list { padding: 120px 16px 90px; }
+      #list td:first-child { width: 48px; }
+      .detail { padding-bottom: 90px; }
+      .detail img { max-height: 55vh; }
+    }
+    @media (max-width: 480px) { #list td:nth-child(3), #list th:nth-child(3) { display: none; } }
+    @media (max-height: 500px) {
+      header { row-gap: 14px; padding: 14px 20px; }
+      .hint { display: none; }
+      #list { padding-top: 100px; }
+      #gallery { padding-top: 44px; }
+      .strip { padding: 0 calc(50vw - 22vh); }
+      .slide { width: 44vh; }
+      .gnav { margin-top: 10px; }
+      .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); padding: 40px 6vw; align-items: center; }
+    }
   </style>
 </head>
 <body>

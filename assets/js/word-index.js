@@ -78,7 +78,7 @@
   function frame() {
     pos += (target - pos) * 0.12;
     if (Math.abs(target - pos) < 0.0005) pos = target;
-    const y = innerHeight / 2 - rowH / 2 - pos * rowH;
+    const y = stage.clientHeight / 2 - rowH / 2 - pos * rowH;
     lists.forEach((l) => (l.style.transform = `translateY(${y}px)`));
     clipTo(y);
     setActive(Math.round(pos));
