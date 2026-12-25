@@ -64,6 +64,7 @@
     push *= Math.pow(0.94, dt);
     if (Math.abs(push) < 0.01) push = 0;
     slant += (Math.max(-24, Math.min(24, push * 0.7)) - slant) * 0.14 * dt;
+    if (!push && Math.abs(slant) < 0.02) slant = 0;
     els.forEach((el, i) => {
       const r = rows[i];
       const s = state[i];
