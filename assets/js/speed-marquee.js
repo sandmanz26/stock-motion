@@ -1,8 +1,8 @@
 (() => {
   const rows = [
-    { words: [["Satay", "il-flame"], ["Noodles", "story-poster"], ["Sweet tea", "story-cafe"]], dir: -1, speed: 1.5 },
-    { words: [["Records", "word-neon"], ["Prints", "il-pop"], ["Batik", "il-lighthouse"]], dir: 1, speed: 1.1 },
-    { words: [["Repairs", "word-moto"], ["Flowers", "word-botanic"], ["Lanterns", "hero-dune"]], dir: -1, speed: 1.9 },
+    { words: [["Satay", "nm-satay"], ["Noodles", "nm-noodles"], ["Sweet tea", "nm-tea"]], dir: -1, speed: 1.5 },
+    { words: [["Records", "nm-records"], ["Prints", "nm-prints"], ["Batik", "nm-batik"]], dir: 1, speed: 1.1 },
+    { words: [["Repairs", "nm-repairs"], ["Flowers", "nm-flowers"], ["Lanterns", "nm-lanterns"]], dir: -1, speed: 1.9 },
   ];
   const stage = document.getElementById("stage");
   const pause = document.getElementById("pause");

@@ -36,10 +36,10 @@
     .detail.on { visibility: visible; }
     .detail .hero { height: 66vh; height: 66dvh; overflow: hidden; }
     .detail .hero img { width: 100%; height: 100%; object-fit: cover; }
-    .detail h2 { margin: 0; padding: .16em 3vw 0; font: 700 clamp(48px, 12vw, 200px)/.92 "Archivo", sans-serif; letter-spacing: -.055em; overflow: hidden; display: flex; flex-wrap: wrap; }
+    .detail h2 { margin: 0; padding: .16em 3vw .16em; font: 700 clamp(48px, 12vw, 200px)/.92 "Archivo", sans-serif; letter-spacing: -.055em; overflow: hidden; display: flex; flex-wrap: wrap; }
     .detail h2 span { white-space: pre; transform: translateY(110%); }
     .detail.in h2 span { transform: none; transition: transform .8s cubic-bezier(.2,.8,.15,1) calc(var(--i) * 28ms); }
-    .detail .body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; padding: 5vh 3vw 12vh; opacity: 0; }
+    .detail .body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; padding: 3vh 3vw 12vh; opacity: 0; }
     .detail.in .body { opacity: 1; transition: opacity .6s .35s; }
     .detail p { margin: 0; max-width: 40ch; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.42; }
     .next { justify-self: end; align-self: end; border: 0; border-radius: 6px; padding: 0 24px; min-height: 54px; background: var(--deep); color: var(--tint); font: 600 17px/1.1 "Archivo", sans-serif; cursor: pointer; }

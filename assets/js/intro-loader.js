@@ -1,5 +1,5 @@
 (() => {
-  const small = ["word-botanic", "story-cafe", "il-lighthouse", "pf-vases", "word-coffee", "il-kebaya"];
+  const small = ["ho-bed", "ho-breakfast", "ho-key", "ho-hammock", "ho-shower", "ho-boat"];
   const $ = (id) => document.getElementById(id);
   const stage = $("stage");
   const frame = $("frame");
@@ -7,7 +7,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   frame.innerHTML =
-    '<img class="hero" src="../assets/img/mp-water.webp" alt="People walking along the shore at dusk" />' +
+    '<img class="hero" src="../assets/img/ho-shore.webp" alt="A row of thatched rooms on a quiet shore at sunrise" />' +
     small.map((f) => `<img class="small" src="../assets/img/${f}.webp" alt="" />`).join("");
   const imgs = [...frame.children];
   $("title").innerHTML = [..."Pesisir"].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");

@@ -15,6 +15,11 @@ Last updated: 2026-12-25
 - `connected-stories.js` has separate photo positions for portrait screens (`tall`).
 - `drift-portfolio` uses its small-screen layout up to 1200px. The width is set in both the CSS and the JS (`mobile`), so change them together.
 
+## Images
+
+- Forty photos were generated with Higgsfield for pieces 10, 11, 12, 13, 15 and 18, using 22 of the 40 credits the owner allowed on 2026-12-25. Prefixes: `fw` field work, `ho` hotel, `dye` cloth, `wr` homeware, `nm` night market, `pr` prints.
+- They are resized WebP, 760 to 1800 px wide. Pieces 01 to 09, 14, 16 and 17 keep their earlier images.
+
 ## Awwwards nominees
 
 The live sites have **not** been seen yet. `www.awwwards.com` was added to the environment's allowed hosts, but connections from the browser and curl were still cut off during the TLS handshake (page status 502). Only element titles, read through web search, were available.

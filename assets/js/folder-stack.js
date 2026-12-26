@@ -1,5 +1,5 @@
 (() => {
-  const files = ["word-ice", "pf-vases", "il-kebaya", "word-moto", "story-cafe", "pf-chrome", "word-botanic", "il-lighthouse", "pf-satin", "word-dancer", "mp-water", "il-pop"];
+  const files = ["fw-ferry", "fw-kite", "fw-salt", "fw-stilts", "fw-train", "fw-ridge", "fw-market", "fw-mask", "fw-pier", "fw-terrace", "fw-petrol", "fw-net"];
   const N = files.length;
   const $ = (id) => document.getElementById(id);
   const scroller = $("scroller");

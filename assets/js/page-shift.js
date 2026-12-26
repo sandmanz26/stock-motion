@@ -1,11 +1,11 @@
 (() => {
   const prints = [
-    { id: "white-stair", t: "White stair", img: "pf-stairs", d: "A staircase in the hour when the wall behind it turns from pink to rust. Printed on heavy cotton paper.", tint: "#f6d9c6", deep: "#54200f" },
-    { id: "red-turn", t: "Red turn", img: "word-dancer", d: "One turn, one shutter click, one shaft of light. The dress did the rest.", tint: "#e3d8cf", deep: "#6d0f12" },
-    { id: "first-cup", t: "First cup", img: "word-coffee", d: "Steam at five in the morning, shot on the rocks where the road ends.", tint: "#3a2116", deep: "#f4cfa5" },
-    { id: "paradise", t: "Paradise", img: "word-botanic", d: "Three blooms after rain. The green is as the camera saw it.", tint: "#0e3f26", deep: "#ffb765" },
-    { id: "quiet-engine", t: "Quiet engine", img: "word-moto", d: "An electric bike against a wall that had been painted that morning.", tint: "#f7c4c0", deep: "#3b1c1a" },
-    { id: "three-coats", t: "Three coats", img: "hero-dune", d: "The wind arrived halfway through the shoot, and nobody wanted it to stop.", tint: "#c9451d", deep: "#ffe9cf" },
+    { id: "long-shadow", t: "Long shadow", img: "pr-shadow", d: "One cyclist, one empty square, and the last ten minutes of sun. Printed on heavy cotton paper.", tint: "#f3d9a6", deep: "#4d2a06" },
+    { id: "red-umbrella", t: "Red umbrella", img: "pr-umbrella", d: "It had rained for three days. Then someone walked into the frame with the only colour in town.", tint: "#d5d8da", deep: "#8c1220" },
+    { id: "last-kiosk", t: "Last kiosk", img: "pr-kiosk", d: "The street went dark one window at a time until this was the only light left.", tint: "#101f3d", deep: "#ffc588" },
+    { id: "still-water", t: "Still water", img: "pr-lake", d: "Floating without moving, for as long as the ripples took to reach the bank.", tint: "#0b3b31", deep: "#c8f0dc" },
+    { id: "soft-landing", t: "Soft landing", img: "pr-dove", d: "Taken a blink before the feet touched. The wall is exactly that pink.", tint: "#f5c5c0", deep: "#4b1a22" },
+    { id: "the-crossing", t: "The crossing", img: "pr-crossing", d: "Five friends, five raincoats and a salt flat after the first rain of the year.", tint: "#cbdcf0", deep: "#1a2d5a" },
   ];
   const $ = (id) => document.getElementById(id);
   const grid = $("grid");

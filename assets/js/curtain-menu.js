@@ -1,6 +1,6 @@
 (() => {
   const items = [
-    ["Vases", "pf-vases"], ["Textiles", "pf-satin"], ["Paper", "pf-collage"], ["Coffee ware", "word-coffee"], ["Garden", "word-botanic"], ["Our shop", "pf-stairs"],
+    ["Vases", "pf-vases"], ["Textiles", "wr-textiles"], ["Paper", "wr-paper"], ["Coffee ware", "wr-coffee"], ["Garden", "wr-garden"], ["Our shop", "wr-shop"],
   ];
   const $ = (id) => document.getElementById(id);
   const root = document.body;
