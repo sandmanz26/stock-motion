@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sand Plate · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #0a5c52; --ink: #ffe3a3; --hot: #ff8b5e; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4vw; padding: 4vh 64px 4vh 3vw; overflow: hidden; overflow: clip; }
+    .words { display: flex; flex-direction: column; justify-content: flex-end; gap: 3vh; min-width: 0; }
+    .words h1 { margin: 0; font: 900 clamp(44px, 8vw, 142px)/.82 "Archivo", sans-serif; font-stretch: 68%; letter-spacing: -.03em; }
+    .words p { margin: 0; font-size: 19px; line-height: 1.4; max-width: 34ch; }
+    .hz { display: flex; flex-direction: column; gap: 4px; }
+    .hz label { display: flex; align-items: baseline; justify-content: space-between; font-size: 19px; }
+    .hz output { font: 700 30px/1 "Archivo", sans-serif; font-variant-numeric: tabular-nums; }
+    .hz input { width: 100%; height: 46px; margin: 0; accent-color: var(--hot); cursor: pointer; }
+    .act { display: flex; flex-wrap: wrap; gap: 10px; }
+    .act button { min-height: 52px; padding: 0 22px; border: 0; background: var(--ink); color: var(--bg); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; }
+    .act button:focus-visible, .hz input:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+    .plate { align-self: center; width: min(92vh, 56vw); width: min(92dvh, 56vw); aspect-ratio: 1; touch-action: none; cursor: crosshair; }
+    .plate canvas { width: 100%; height: 100%; display: block; background: #06302b; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .stage { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 14px; padding: 70px 16px 18px; }
+      .plate { grid-row: 1; justify-self: center; width: min(100%, 52vh); width: min(100%, 52dvh); }
+      .words { justify-content: space-between; gap: 8px; }
+      .words h1 { font-size: clamp(38px, 13.4vw, 100px); padding-right: 34px; }
+      .words p { display: none; }
+      .hz label { font-size: 17px; } .hz output { font-size: 24px; }
+      .act button { flex: 1; min-height: 48px; padding: 0 8px; font-size: 16px; }
+    }
+    @media (max-width: 860px) and (orientation: portrait) and (max-height: 640px) { .plate { width: 42vh; width: 42dvh; } .words h1 { font-size: 36px; } }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .stage { padding: 12px 64px 12px 20px; }
+      .words { gap: 8px; padding-top: 54px; }
+      .words h1 { font-size: 42px; } .words p { display: none; }
+      .plate { width: calc(100vh - 24px); width: calc(100dvh - 24px); }
+      .act button { min-height: 46px; padding: 0 14px; font-size: 15px; }
+      .hz input { height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="words"><h1>Sand knows the note</h1><p>Change the pitch and the plate shakes the sand to where it stands still. Drag on the plate to pour more.</p>
+      <div class="hz"><label for="pitch">Pitch <output id="out"></output></label><input type="range" id="pitch" min="0" max="1000" value="260" /></div>
+      <div class="act"><button type="button" id="next">Another pattern</button><button type="button" id="sound" aria-pressed="false">Sound off</button></div>
+    </div>
+    <div class="plate" id="plate"><canvas id="view" role="img" aria-label="Sand on a shaking plate"></canvas></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/sand-plate.js"></script>
+</body>
+</html>

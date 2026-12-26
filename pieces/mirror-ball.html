@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mirror Ball · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #54189a; --ink: #ffe4f6; --hot: #ffd02e; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { position: relative; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:focus-visible { outline: 3px solid var(--hot); outline-offset: -6px; }
+    canvas.held { cursor: grabbing; }
+    .stage h1 { position: absolute; left: 0; right: 0; bottom: 104px; margin: 0; text-align: center; font: 900 clamp(48px, 7.4vw, 150px)/.8 "Archivo", sans-serif; font-stretch: 122%; letter-spacing: -.06em; text-wrap: balance; pointer-events: none; }
+    .act { position: absolute; left: 3vw; right: 3vw; bottom: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 18px; pointer-events: none; }
+    .act div, .act label { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+    .act button { min-height: 50px; padding: 0 18px; border: 0; border-radius: 25px; background: var(--ink); color: var(--bg); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; opacity: .45; }
+    .act button[aria-pressed="true"] { opacity: 1; background: var(--hot); }
+    .act button:focus-visible, .act input:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+    .act input { width: 200px; height: 44px; margin: 0; accent-color: var(--hot); }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .stage h1 { bottom: 142px; font-size: clamp(44px, 15.4vw, 120px); padding: 0 10px; }
+      .act { left: 16px; right: 16px; bottom: 16px; flex-direction: column; align-items: stretch; }
+      .act div button { flex: 1; padding: 0 6px; font-size: 16px; }
+      .act input { flex: 1; width: auto; min-width: 0; }
+    }
+    @media (max-width: 360px) { .act div button { font-size: 14px; white-space: nowrap; } }
+    @media (max-height: 480px) { .stage h1 { bottom: 72px; font-size: 62px; } .act { bottom: 12px; left: 20px; right: 20px; } .act button { min-height: 46px; } }
+  </style>
+</head>
+<body>
+  <main class="stage"><canvas id="view" tabindex="0" role="img" aria-label="Mirror ball. Left and right arrows spin it."></canvas><h1>Last song, everyone</h1>
+    <div class="act"><div role="group" aria-label="Spotlights" id="lamps"><button type="button">Left lamp</button><button type="button">Right lamp</button><button type="button">Floor lamp</button></div><label>Closer <input type="range" id="zoom" min="0" max="1" step="0.01" value="0.3" /></label></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/mirror-ball.js"></script>
+</body>
+</html>

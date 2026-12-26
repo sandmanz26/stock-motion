@@ -37,6 +37,14 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 31 | [Twist Tower](pieces/twist-tower.html) | A square tower of stretched letters in 48 spring-linked rings on a canvas: turn one end and the twist travels to the other. Drag, tap, arrow keys. |
 | 32 | [Tile Turn](pieces/tile-turn.html) | Picture cut into about 66 tiles that flip in a wave from the point you touch, each tipping away from it. Tiles rise under the mouse. |
 | 33 | [String Song](pieces/string-song.html) | Ten strings that catch, bend and swing, with plucked sound made in the browser. Several fingers, keys 1 to 0, a built-in tune, and repeat of your own. |
+| 34 | [Torch Walk](pieces/torch-walk.html) | Dark picture with a masked bright copy that follows the pointer. Seven animals to find; the light grows while it is held still, and the view walks when the torch nears an edge. |
+| 35 | [Flick Book](pieces/flick-book.html) | Thirty-six sprung CSS 3D leaves with drawings on both sides, made in code. Drag, throw, wheel, tap or keys. Bound at the top on narrow screens. |
+| 36 | [Block Guess](pieces/block-guess.html) | Photo as a quadtree of average colours on a canvas: each block crossed splits in four. Four answers, seven photos, scored by blocks used. |
+| 37 | [Clock Choir](pieces/clock-choir.html) | Twenty-four clocks with motor-like hands that draw the real time in four cities, lean toward the pointer, and spin out from a tap. |
+| 38 | [Dust Shapes](pieces/dust-shapes.html) | About 11,000 grains sampled on 3D shapes, brushed aside on screen and sprung back. Drag to turn; shapes pour into each other. |
+| 39 | [Mirror Ball](pieces/mirror-ball.html) | Every tile reflects each lamp onto the wall with real mirror maths. Spin with inertia, zoom by wheel, pinch or slider, three lamps. |
+| 40 | [Sand Plate](pieces/sand-plate.html) | Chladni figures: grains hop by how hard the plate shakes at that spot and settle on the still lines. Pitch slider, pour more sand, optional tone. |
+| 41 | [Marble Paper](pieces/marble-paper.html) | Paint as polygons: a drop pushes the others outward and keeps their area, a comb drags them. Saves the sheet as a PNG. |
 
 ## Looks
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flick Book · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #f7a11b; --ink: #2b0f3f; --hot: #e2281c; --page: #fffaf0; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; overflow: clip; }
+    .desk { position: relative; min-height: 0; perspective: 2600px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .desk.held { cursor: grabbing; }
+    .desk:focus-visible { outline: 3px solid var(--ink); outline-offset: -8px; }
+    .book { position: absolute; transform-style: preserve-3d; }
+    .leaf, .under { position: absolute; inset: 0; }
+    .leaf { transform-style: preserve-3d; transform-origin: 0 50%; }
+    .tall .leaf { transform-origin: 50% 0; }
+    .leaf canvas, .under { background: var(--page); }
+    .leaf canvas { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .leaf .back { transform: rotateY(180deg); }
+    .tall .leaf .back { transform: rotateX(180deg); }
+    .leaf s { position: absolute; inset: 0; background: #000000; opacity: 0; pointer-events: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .under { box-shadow: 3px 3px 0 var(--ink), 6px 6px 0 var(--page), 9px 9px 0 var(--ink); }
+    .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px 40px; padding: 0 3vw 28px; }
+    .bar h1 { margin: 0; font: 900 clamp(38px, 6.2vw, 104px)/.86 "Archivo", sans-serif; font-stretch: 76%; letter-spacing: -.03em; }
+    .act { display: flex; align-items: center; gap: 18px; }
+    .act p { margin: 0; font-size: 18px; min-width: 5.6em; text-align: right; font-variant-numeric: tabular-nums; }
+    .act button { min-height: 54px; padding: 0 24px; border: 0; border-radius: 6px; background: var(--ink); color: var(--bg); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; white-space: nowrap; }
+    .act button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .bar { grid-template-columns: minmax(0, 1fr); padding: 0 16px 18px; }
+      .bar h1 { font-size: clamp(38px, 12vw, 92px); }
+      .act button { flex: 1; min-height: 50px; }
+    }
+    @media (max-height: 480px) { .bar { padding: 0 20px 12px; } .bar h1 { font-size: 30px; } .act button { min-height: 46px; } }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="desk" id="desk" tabindex="0" role="slider" aria-label="Page" aria-valuemin="1"><div class="book" id="book"><div class="under"></div></div></div>
+    <div class="bar"><h1>Bibi wants the other bowl</h1><div class="act"><p id="page"></p><button type="button" id="play">Flick through</button></div></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/flick-book.js"></script>
+</body>
+</html>

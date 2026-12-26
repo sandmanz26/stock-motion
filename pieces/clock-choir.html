@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clock Choir · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #e5383b; --ink: #2a0410; --hot: #ffe3c2; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; overflow: clip; }
+    .wall { position: relative; min-height: 0; margin: 70px 56px 0 3vw; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; padding: 18px 3vw 26px; }
+    .bar h1 { margin: 0; font: 700 clamp(32px, 4.6vw, 78px)/.92 "Archivo", sans-serif; letter-spacing: -.045em; }
+    .city { flex: none; display: flex; gap: 8px; }
+    .city button { min-height: 52px; padding: 0 20px; border: 0; border-radius: 26px; background: none; box-shadow: inset 0 0 0 2px var(--ink); color: inherit; font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; }
+    .city button[aria-pressed="true"] { background: var(--ink); color: var(--hot); }
+    .city button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .wall { margin: 72px 46px 0 16px; }
+      .bar { flex-direction: column; align-items: stretch; padding: 14px 16px 18px; }
+      .bar h1 { font-size: clamp(30px, 9.4vw, 72px); }
+      .city { gap: 6px; }
+      .city button { flex: 1; min-height: 48px; padding: 0 2px; font-size: 15px; }
+    }
+    @media (max-height: 480px) {
+      .wall { margin: 60px 60px 0 20px; }
+      .bar { align-items: center; padding: 10px 20px 14px; }
+      .bar h1 { font-size: 26px; }
+      .city button { min-height: 44px; padding: 0 14px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="wall" id="wall"><canvas id="view" role="img" aria-label="A wall of small clocks whose hands draw the time"></canvas></div>
+    <div class="bar"><h1 id="say" aria-live="polite"></h1><div class="city" id="city" role="group" aria-label="City"></div></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/clock-choir.js"></script>
+</body>
+</html>

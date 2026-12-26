@@ -4,13 +4,13 @@ Last updated: 2026-12-26
 
 ## State
 
-- Thirty-three pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
+- Forty-one pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
 - Every page adapts to phones (portrait and landscape), tablets and small laptops. For pieces 01 to 09, the desktop layout at 1440x900 was compared before and after and did not change beyond animation timing.
 
 ## Responsive rules
 
 - Fixes sit at the end of each piece's `<style>`, under `/* responsive */`. Add new small-screen rules there.
-- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 30 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
+- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 30 at 320x568, 390x844, 844x390 and 1440x900. All 41 were then checked again for errors and sideways overflow at those sizes plus 820x1180. All in Chromium with touch emulation. Not checked on real phones or in Safari.
 - Full-screen stages use `100dvh` on small screens so the mobile address bar does not hide the bottom controls.
 - `connected-stories.js` has separate photo positions for portrait screens (`tall`).
 - `drift-portfolio` uses its small-screen layout up to 1200px. The width is set in both the CSS and the JS (`mobile`), so change them together.
@@ -32,6 +32,7 @@ Last updated: 2026-12-26
 - Fifteen more were made for pieces 19 to 21, using 9.5 credits (31.5 of the 40 in total). Prefixes: `rp` pools, `ll` sandwich layers (blue background removed), `dd` house. `dd-mask.webp` marks everything in front of the sky and must stay the same size and position as the `dd` photos.
 - Seven more were made for pieces 22 and 23, using 3.75 credits (35.25 of the 40 in total). Prefixes: `fr` fruit, `fm` map. Dark Room reuses the `fw` photos.
 - Two sheets were made for pieces 25 and 26 and cut into 20 pictures, using 1.5 credits (36.75 of the 40 in total). Prefixes: `sw` seeds, `fd` cards.
+- One picture was made for piece 34 (`tw-forest`), about 0.75 credits by our tally: 39 of the 40 in total. The eye positions in `torch-walk.js` belong to that picture. Block Guess reuses `word`, `pr`, `nm`, `fw` and `ho` photos; pieces 35 and 37 to 41 are drawn in code. The `th-*` files are screenshots of those pieces for the collection page.
 - One sheet was made for piece 32 and cut into four pictures (`tt`). It cost about 0.75 credits by our tally: 38.25 of the 40 in total. Twist Tower and String Song have no pictures.
 - One sheet was made for piece 30 and cut into six posters, using 0.75 credits (37.5 of the 40 in total). Prefix: `pp`. Letter Hunt reuses the `fr` fruit; Late Lamps has no pictures.
 - They are resized WebP, 760 to 1800 px wide. Pieces 01 to 09, 14, 16 and 17 keep their earlier images.
@@ -68,6 +69,16 @@ On 2026-12-26 the owner allowed six live sites and they were opened in Chromium:
 | 31 Twist Tower | Kinetic type with a twist distortion (title and tags read, no live site); the tower and dragging are our own | [Element](https://www.awwwards.com/inspiration/kinetic-type-with-twist-distortion) |
 | 32 Tile Turn | Interactive 3D grid (title and tags read, site not opened); the flipping wave is our own | [Denys Loveiko element](https://www.awwwards.com/inspiration/interactive-3d-grid-illustrations-menu) |
 | 33 String Song | No source site: our own idea | – |
+| 34 Torch Walk | Flashlight cursor (title and tags read, site not opened) | [Moooi Paper Play](https://www.awwwards.com/inspiration/moooi-paper-play-webgl-cursor-interaction), [Matcha Cartel](https://www.awwwards.com/inspiration/flashlight-interaction-matcha-cartel) |
+| 35 Flick Book | Page flip (title and tags read, site not opened) | [Seasoned](https://www.awwwards.com/inspiration/page-flip-seasoned) |
+| 36 Block Guess | Pixelated transition (title and tags read, site not opened) | [TELETECH](https://www.awwwards.com/inspiration/pixelated-transition-teletech) |
+| 37 Clock Choir | Rotating timepiece (title and tags read, site not opened) | [WRK-ACF-01](https://www.awwwards.com/inspiration/rotating-timepi-ece-wrk-acf-01) |
+| 38 Dust Shapes | Point cloud that reacts to the mouse (title and tags read, site not opened) | [Amaterasu](https://www.awwwards.com/inspiration/webgl-point-cloud-mouse-effect-amaterasu) |
+| 39 Mirror Ball | Click and drag to spin, scroll to zoom (title and tags read, site not opened) | [Mirrorball](https://www.awwwards.com/inspiration/click-and-drag-to-spin-scroll-to-zoom-mirrorball) |
+| 40 Sand Plate | Chladni patterns (title and tags read, site not opened) | [Chladni, A Geometry of Sound](https://www.awwwards.com/sites/chladni-a-geometry-of-sound) |
+| 41 Marble Paper | Fluid that follows the mouse (title and tags read, site not opened) | [House of Dreamers](https://www.awwwards.com/inspiration/mouse-move-fluid-effect-house-of-dreamers) |
+
+For pieces 34 to 41 only the Awwwards title or listing was read. What each piece does with the idea is our own.
 
 Pieces 19 to 21 are our own ideas and do not start from a nominee.
 

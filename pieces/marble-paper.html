@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marble Paper · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #bcd8f2; --ink: #10223f; --hot: #f0442e; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { position: relative; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+    .top { position: absolute; right: 0; top: 0; margin: 0; padding: 18px 3vw 16px 26px; background: var(--bg); font: 800 clamp(26px, 3.4vw, 56px)/.95 "Archivo", sans-serif; letter-spacing: -.045em; pointer-events: none; }
+    .bar { position: absolute; left: 0; bottom: 0; max-width: 100%; display: flex; align-items: center; gap: 14px 24px; padding: 16px 26px 20px 3vw; background: var(--bg); }
+    .inks { display: flex; gap: 6px; }
+    .inks button { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 6px var(--bg); cursor: pointer; transition: box-shadow .15s; }
+    .inks button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+    .act { display: flex; gap: 8px; }
+    .act button { min-height: 50px; padding: 0 18px; border: 0; background: var(--ink); color: var(--bg); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; white-space: nowrap; }
+    .act button:disabled { opacity: .35; cursor: default; }
+    .act button:focus-visible, .inks button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .top { left: 0; padding: 74px 16px 12px; font-size: clamp(27px, 8.4vw, 62px); }
+      .bar { right: 0; flex-direction: column; align-items: stretch; padding: 14px 16px 16px; }
+      .inks { justify-content: space-between; }
+      .act { gap: 6px; }
+      .act button { flex: 1; padding: 0 4px; font-size: 15px; }
+    }
+    @media (max-height: 480px) { .top { padding: 10px 20px 8px 16px; font-size: 24px; } .bar { padding: 8px 16px 10px 20px; } .act button { min-height: 46px; padding: 0 12px; font-size: 15px; } .inks button { width: 46px; height: 46px; } }
+  </style>
+</head>
+<body>
+  <main class="stage"><canvas id="view" role="img" aria-label="Paint floating on water"></canvas><h1 class="top" id="title" role="status">Tap to drop, drag to comb</h1>
+    <div class="bar"><div class="inks" id="inks" role="group" aria-label="Paint"></div><div class="act"><button type="button" id="comb">Comb it all</button><button type="button" id="clear">Clear</button><button type="button" id="save">Save paper</button></div></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/marble-paper.js"></script>
+</body>
+</html>

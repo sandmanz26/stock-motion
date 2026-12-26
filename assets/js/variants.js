@@ -80,6 +80,23 @@
       ["Postcard", "#ffd9c7", "#5a1230", "#e0364a", "s", 0.8, 1.8], ["Night bus", "#0c2340", "#cfe6ff", "#ffc83d", "c", 1.4, 0.6], ["Lagoon", "#0c6e6e", "#f2ffe0", "#ffb3c8", "b", 1, 2.4]] },
     "string-song": { bg: "#cfe84a", ink: "#1f2b06", ac: "#d92b16", names: ["Background", "Strings", "Played string"], effect: ["Swing", 1], looks: [
       ["Fado", "#7a1626", "#ffe0c2", "#ffc02e", "s", 0.8, 1.4], ["Slate", "#28323d", "#dfe9ee", "#5ff0c0", "c", 1.3, 0.6], ["Bubblegum", "#ff9fc6", "#2b1060", "#1450d8", "b", 1, 1.8]] },
+    "torch-walk": { bg: "#052a26", ink: "#ffe9b0", ac: "#ff7a4d", names: ["Night", "Text and eyes", "Name tags"], effect: ["Light", 1], looks: [
+      ["Moonlight", "#101a4a", "#dbe6ff", "#8fd3ff", "s", 0.7, 1.6], ["Red lamp", "#3a0512", "#ffd9d2", "#ff3b4e", "c", 1.3, 0.5], ["Fireflies", "#1d1433", "#e6ff6b", "#e6ff6b", "b", 1, 1.2]] },
+    "flick-book": { bg: "#f7a11b", ink: "#2b0f3f", ac: "#e2281c", names: ["Table", "Ink", "Fish"], map: { "#fffaf0": "light" }, keep: ["#000000"], effect: ["Riffle", 1], looks: [
+      ["Blueprint", "#1846c4", "#e8f1ff", "#ffcf3d", "c", 1.4, 1.6], ["Bath time", "#9fe0d0", "#0d3b4a", "#ff6f91", "s", 0.7, 0.5], ["Late show", "#26222b", "#ffd6e8", "#ff4b33", "b", 1, 2.4]] },
+    "block-guess": { bg: "#d9d3ff", ink: "#1c0f52", ac: "#ff4a3d", names: ["Background", "Text and buttons", "Right answer"], effect: ["Pop", 1], looks: [
+      ["Classroom", "#1f5a3d", "#f6f3d0", "#ffc531", "s", 0.7, 1.8], ["Arcade", "#141018", "#5cf2ff", "#ff4fd0", "c", 1.5, 2.6], ["Apricot", "#ffbf80", "#571a0b", "#e5243f", "b", 1, 0.5]] },
+    "clock-choir": { bg: "#e5383b", ink: "#2a0410", ac: "#ffe3c2", names: ["Wall", "Hands and text", "Clock faces"], effect: ["Turns", 1], looks: [
+      ["Station", "#d7e6df", "#0c3b2e", "#ffffff", "c", 1.4, 1], ["Midnight", "#13203f", "#ffd873", "#24386b", "s", 0.6, 2], ["Lemonade", "#ffe14a", "#c22a6b", "#fff7c9", "b", 1, 1.6]],
+      css: ".city button[aria-pressed='true'] { color: var(--sm-bg); }" },
+    "dust-shapes": { bg: "#ffb9a3", ink: "#45082c", ac: "#0b6a5e", names: ["Background", "Dust and text", "Speckles"], effect: ["Brush", 1], looks: [
+      ["Salt", "#17324d", "#eaf4ff", "#ff9e7a", "s", 0.6, 1.8], ["Matcha", "#c5dc8b", "#223d12", "#d1471f", "c", 1.4, 0.6], ["Graphite", "#1b1b1f", "#d8d4cf", "#ffb52e", "b", 1, 2.4]] },
+    "mirror-ball": { bg: "#54189a", ink: "#ffe4f6", ac: "#ffd02e", names: ["Room", "Text and left lamp", "Right lamp"], effect: ["Spots", 1], looks: [
+      ["Ballroom", "#7a1f2b", "#ffe9c9", "#ffb454", "s", 0.5, 1.5], ["Roller rink", "#0b4fc2", "#dffcff", "#ff5cb3", "c", 1.7, 0.7], ["Basement", "#1c3b2f", "#eaffd9", "#8dff4a", "b", 1, 2]] },
+    "sand-plate": { bg: "#0a5c52", ink: "#ffe3a3", ac: "#ff8b5e", names: ["Background", "Sand and text", "Jumping sand"], map: { "#06302b": "bg-55" }, effect: ["Shaking", 1], looks: [
+      ["Salt pan", "#30415f", "#f2f6ff", "#7fd6ff", "s", 0.6, 0.6], ["Rust", "#a8371f", "#ffe9d1", "#ffc13d", "c", 1.4, 1.6], ["Pollen", "#3c1d4f", "#fff25c", "#ff7ac2", "b", 1, 1.2]] },
+    "marble-paper": { bg: "#bcd8f2", ink: "#10223f", ac: "#f0442e", names: ["Background", "Text and dark paint", "Main paint"], effect: ["Comb", 1], looks: [
+      ["Endpaper", "#ead2b5", "#4a1220", "#b3272d", "s", 0.7, 1.6], ["Oil slick", "#17181f", "#c8f7ff", "#7b4dff", "c", 1.4, 0.7], ["Gelato", "#ffc7dc", "#2a3a8f", "#ff6f5e", "b", 1, 1.3]] },
   };
 
   const FONTS = {
