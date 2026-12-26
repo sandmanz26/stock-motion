@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 ## State
 
-- Thirty pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
+- Thirty-three pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
 - Every page adapts to phones (portrait and landscape), tablets and small laptops. For pieces 01 to 09, the desktop layout at 1440x900 was compared before and after and did not change beyond animation timing.
 
 ## Responsive rules
@@ -32,6 +32,7 @@ Last updated: 2026-12-26
 - Fifteen more were made for pieces 19 to 21, using 9.5 credits (31.5 of the 40 in total). Prefixes: `rp` pools, `ll` sandwich layers (blue background removed), `dd` house. `dd-mask.webp` marks everything in front of the sky and must stay the same size and position as the `dd` photos.
 - Seven more were made for pieces 22 and 23, using 3.75 credits (35.25 of the 40 in total). Prefixes: `fr` fruit, `fm` map. Dark Room reuses the `fw` photos.
 - Two sheets were made for pieces 25 and 26 and cut into 20 pictures, using 1.5 credits (36.75 of the 40 in total). Prefixes: `sw` seeds, `fd` cards.
+- One sheet was made for piece 32 and cut into four pictures (`tt`). It cost about 0.75 credits by our tally: 38.25 of the 40 in total. Twist Tower and String Song have no pictures.
 - One sheet was made for piece 30 and cut into six posters, using 0.75 credits (37.5 of the 40 in total). Prefix: `pp`. Letter Hunt reuses the `fr` fruit; Late Lamps has no pictures.
 - They are resized WebP, 760 to 1800 px wide. Pieces 01 to 09, 14, 16 and 17 keep their earlier images.
 
@@ -64,6 +65,9 @@ On 2026-12-26 the owner allowed six live sites and they were opened in Chromium:
 | 28 Letter Hunt | Field of letters that turn near the pointer and can be selected (seen live on the About page) | [Marga Navarro element](https://www.awwwards.com/inspiration/hover-trails-and-mask-reveal-on-cursor-move-marga-navarro) |
 | 29 Late Lamps | Film glow and moving grain around bright light (seen live) | Latent, `www.latentfilm.com` |
 | 30 Poster Peel | Tilted sheet of paper that slides away over colour (seen live); the peeling itself is our own | Monopo Paris, `monopo.paris` |
+| 31 Twist Tower | Kinetic type with a twist distortion (title and tags read, no live site); the tower and dragging are our own | [Element](https://www.awwwards.com/inspiration/kinetic-type-with-twist-distortion) |
+| 32 Tile Turn | Interactive 3D grid (title and tags read, site not opened); the flipping wave is our own | [Denys Loveiko element](https://www.awwwards.com/inspiration/interactive-3d-grid-illustrations-menu) |
+| 33 String Song | No source site: our own idea | – |
 
 Pieces 19 to 21 are our own ideas and do not start from a nominee.
 

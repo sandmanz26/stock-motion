@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tile Turn · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #3b1338; --ink: #ffdfae; --hot: #ff8a5c; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; overflow: clip; }
+    .field { position: relative; min-height: 0; margin: 76px 3vw 0; perspective: 1400px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .tile { position: absolute; transform-style: preserve-3d; transition: transform .35s ease-out; }
+    .flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .flip i { position: absolute; inset: 1px; background-repeat: no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; }
+    .bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 20px 3vw 26px; }
+    .bar h1 { margin: 0; font: 800 clamp(38px, 6vw, 100px)/.9 "Archivo", sans-serif; letter-spacing: -.05em; }
+    .bar p { margin: 10px 0 0; font-size: 18px; line-height: 1.4; max-width: 46ch; }
+    .pick { flex: none; display: flex; gap: 10px; }
+    .pick button { width: 96px; height: 64px; padding: 0; border: 0; border-radius: 4px; background-size: cover; background-position: 50%; cursor: pointer; transition: transform .25s; }
+    .pick button:hover { transform: translateY(-5px); }
+    .pick button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--hot); }
+    .pick button:focus-visible { outline: 3px solid var(--ink); outline-offset: 8px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .field { margin: 74px 16px 0; }
+      .bar { flex-direction: column; align-items: stretch; padding: 14px 16px 20px; gap: 16px; }
+      .bar h1 { font-size: clamp(32px, 11vw, 84px); }
+      .bar p { font-size: 17px; min-height: 2.8em; margin-top: 6px; }
+      .pick button { flex: 1; width: auto; height: 54px; }
+    }
+    @media (max-height: 480px) {
+      .field { margin: 12px 20px 0 172px; }
+      .bar { align-items: center; padding: 10px 20px 14px; }
+      .bar h1 { font-size: 30px; }
+      .bar p { font-size: 14px; margin-top: 4px; }
+      .pick button { width: 66px; height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="field" id="field"></div>
+    <div class="bar"><div aria-live="polite"><h1 id="name"></h1><p id="text"></p></div><div class="pick" id="pick" role="group" aria-label="Choose a stop"></div></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/tile-turn.js"></script>
+</body>
+</html>

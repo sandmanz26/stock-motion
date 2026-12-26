@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>String Song · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #cfe84a; --ink: #1f2b06; --hot: #d92b16; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; overflow: clip; }
+    .harp { position: relative; min-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .harp h1 { position: absolute; right: 60px; top: 26px; width: 56%; margin: 0; text-align: right; font: 900 clamp(36px, 7.6vw, 132px)/.86 "Archivo", sans-serif; font-stretch: 88%; letter-spacing: -.05em; pointer-events: none; }
+    .pegs { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; pointer-events: none; }
+    .pegs button { position: absolute; top: 0; height: 46px; padding: 0; border: 0; background: none; color: inherit; font: 700 15px/46px "Archivo", sans-serif; cursor: pointer; pointer-events: auto; touch-action: none; }
+    .pegs button:focus-visible, .bar button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+    .bar { display: flex; align-items: center; gap: 12px; padding: 14px 3vw 22px; }
+    .bar p { margin: 0 auto 0 0; font-size: 18px; line-height: 1.35; }
+    .bar button { min-height: 52px; padding: 0 22px; border: 0; border-radius: 26px; background: var(--ink); color: var(--bg); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; white-space: nowrap; }
+    .bar button:disabled { opacity: .4; cursor: default; }
+    .bar button:focus-visible { outline-offset: 3px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .harp h1 { right: 16px; top: 78px; width: 62%; font-size: clamp(32px, 10.6vw, 84px); }
+      .bar { flex-wrap: wrap; padding: 10px 16px 18px; gap: 8px; }
+      .bar p { flex: 1 0 100%; font-size: 16px; }
+      .bar button { flex: 1; min-height: 48px; padding: 0 8px; font-size: 15px; }
+    }
+    @media (max-height: 480px) {
+      .harp h1 { top: 12px; font-size: 40px; width: 60%; }
+      .pegs, .pegs button { height: 30px; line-height: 30px; }
+      .bar { padding: 6px 20px 10px; }
+      .bar p { font-size: 14px; }
+      .bar button { min-height: 44px; font-size: 15px; padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="harp" id="harp"><h1 id="title">Run a finger across the strings</h1><canvas id="view" aria-hidden="true"></canvas><div class="pegs" id="pegs" role="group" aria-label="Strings"></div></div>
+    <div class="bar"><p id="say" role="status">Ten strings. Keys 1 to 0 work too.</p><button type="button" id="tune">Play a tune</button><button type="button" id="mine" disabled>Repeat mine</button><button type="button" id="mute" aria-pressed="true">Sound on</button></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/string-song.js"></script>
+</body>
+</html>

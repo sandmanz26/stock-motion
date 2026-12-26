@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twist Tower · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #8fd0ff; --ink: #10152e; --hot: #ff4f2e; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; overflow: clip; }
+    .words { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: 90px 0 5vh 3vw; }
+    .words h1 { margin: 0; font: 900 clamp(48px, 8.4vw, 148px)/.84 "Archivo", sans-serif; letter-spacing: -.05em; }
+    .words ul { margin: 3vh 0; padding: 0; list-style: none; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.35; }
+    .words p { margin: 1.4em 0 0; font-size: 18px; line-height: 1.4; }
+    .act { display: flex; flex-wrap: wrap; gap: 10px; }
+    .act button { min-height: 52px; padding: 0 24px; border: 0; border-radius: 0; background: var(--ink); color: var(--bg); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; }
+    .act button:hover { background: var(--hot); color: var(--ink); }
+    .act button:focus-visible, .tower:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .tower { position: relative; min-width: 0; min-height: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .tower.held { cursor: grabbing; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .stage { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+      .tower { grid-row: 1; margin-top: 70px; }
+      .words { padding: 14px 16px 18px; }
+      .words h1 { font-size: clamp(38px, 13vw, 96px); }
+      .words p { display: none; }
+      .words ul { margin: 8px 0 14px; font-size: 17px; }
+      .act button { flex: 1; min-height: 48px; padding: 0 12px; }
+    }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .words { padding: 68px 0 14px 20px; }
+      .words h1 { font-size: 44px; }
+      .words ul { margin: 8px 0 12px; font-size: 16px; }
+      .words p { display: none; }
+      .act button { min-height: 46px; padding: 0 16px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="words">
+      <div aria-live="polite"><h1 id="name"></h1><ul id="acts"></ul></div>
+      <div class="act"><button type="button" id="prev">Night before</button><button type="button" id="next">Next night</button></div>
+      <p>Gasing, four nights of dancing. Drag the tower to turn it.</p>
+    </div>
+    <div class="tower" id="tower" tabindex="0" role="slider" aria-label="Festival night" aria-valuemin="1" aria-valuemax="4"><canvas id="view"></canvas></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/twist-tower.js"></script>
+</body>
+</html>

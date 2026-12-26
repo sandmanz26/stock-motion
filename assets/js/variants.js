@@ -74,6 +74,12 @@
     "poster-peel": { bg: "#07a56f", ink: "#06261c", ac: "#f6efdc", names: ["Wall", "Text", "Paper back"], map: { "#068a5d": "bg-84" },
       css: ".side li button[aria-current='true'], .act button:first-child { color: var(--sm-bg); } .sheet h2 { --sm-font: \"Archivo\"; --sm-wd: 64%; --sm-wt: 900; --sm-ls: -.015em; --sm-fs: 1; --sm-ff: normal; }", effect: ["Curl", 1], looks: [
       ["Brick", "#e2603f", "#2e0a04", "#ffe9b8", "c", 1.3, 1.6], ["Lavender", "#b9a5f0", "#1f0f4d", "#fff7ea", "s", 0.7, 0.6], ["Backstage", "#232a33", "#e9eef2", "#d9c7a0", "b", 1, 1.3]] },
+    "twist-tower": { bg: "#8fd0ff", ink: "#10152e", ac: "#ff4f2e", names: ["Background", "Text and sides", "Other sides"], effect: ["Twist", 1], looks: [
+      ["Jade", "#0f5c46", "#f4e9c9", "#ff9d5c", "s", 0.8, 1.8], ["Cherry soda", "#ffc2d6", "#4a0620", "#f0225e", "b", 1.4, 0.6], ["Warehouse", "#17171c", "#e8ff3a", "#6a5cff", "c", 1, 2.4]] },
+    "tile-turn": { bg: "#3b1338", ink: "#ffdfae", ac: "#ff8a5c", names: ["Background", "Text", "Chosen picture"], effect: ["Lift", 1], looks: [
+      ["Postcard", "#ffd9c7", "#5a1230", "#e0364a", "s", 0.8, 1.8], ["Night bus", "#0c2340", "#cfe6ff", "#ffc83d", "c", 1.4, 0.6], ["Lagoon", "#0c6e6e", "#f2ffe0", "#ffb3c8", "b", 1, 2.4]] },
+    "string-song": { bg: "#cfe84a", ink: "#1f2b06", ac: "#d92b16", names: ["Background", "Strings", "Played string"], effect: ["Swing", 1], looks: [
+      ["Fado", "#7a1626", "#ffe0c2", "#ffc02e", "s", 0.8, 1.4], ["Slate", "#28323d", "#dfe9ee", "#5ff0c0", "c", 1.3, 0.6], ["Bubblegum", "#ff9fc6", "#2b1060", "#1450d8", "b", 1, 1.8]] },
   };
 
   const FONTS = {

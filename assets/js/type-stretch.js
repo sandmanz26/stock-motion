@@ -14,7 +14,7 @@
 
   // width of the word at size 100, sampled along the font's width axis
   const probe = document.createElement("span");
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:100px "Archivo",sans-serif;line-height:1;left:0;top:0';
+  probe.style.cssText = 'position:fixed;visibility:hidden;white-space:pre;font:100px "Archivo",sans-serif;line-height:1;left:0;top:0';
   document.body.appendChild(probe);
   const cache = new Map();
   const axis = [62, 75, 87, 100, 112, 125];

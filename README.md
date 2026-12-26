@@ -34,6 +34,9 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 28 | [Letter Hunt](pieces/letter-hunt.html) | Word search built to fit the screen: lines snap to eight directions, letters turn and step aside for the pointer, found words flip and release a fruit. Full keyboard play. |
 | 29 | [Late Lamps](pieces/late-lamps.html) | WebGL shader that walks from each pixel to three draggable lamps to find soft shadows, plus a red film glow and grain that changes 12 times a second. Lamps are real buttons. Plain lettering if WebGL is missing. |
 | 30 | [Poster Peel](pieces/poster-peel.html) | Paper fold from any corner: the fold line is halfway between the corner and the pointer, `clip-path` cuts the sheet and a reflection matrix draws its back. Tap, drag, arrow keys or the programme list. |
+| 31 | [Twist Tower](pieces/twist-tower.html) | A square tower of stretched letters in 48 spring-linked rings on a canvas: turn one end and the twist travels to the other. Drag, tap, arrow keys. |
+| 32 | [Tile Turn](pieces/tile-turn.html) | Picture cut into about 66 tiles that flip in a wave from the point you touch, each tipping away from it. Tiles rise under the mouse. |
+| 33 | [String Song](pieces/string-song.html) | Ten strings that catch, bend and swing, with plucked sound made in the browser. Several fingers, keys 1 to 0, a built-in tune, and repeat of your own. |
 
 ## Looks
 
