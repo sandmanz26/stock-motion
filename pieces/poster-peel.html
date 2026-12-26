@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poster Peel · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --wall: #07a56f; --ink: #06261c; --paper: #f6efdc; --bare: #068a5d; }
+    body { background: var(--wall); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; overflow: clip; }
+    .hang { position: relative; min-width: 0; min-height: 0; }
+    .pile { position: absolute; left: 50%; top: 50%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+    .pile.held { cursor: grabbing; }
+    .bare { position: absolute; inset: 0; display: grid; place-content: center; padding: 12%; background: var(--bare); text-align: center; font: 700 22px/1.25 "Archivo", sans-serif; }
+    .sheet { position: absolute; inset: 0; container-type: size; }
+    .sheet[hidden] { display: none; }
+    .front, .back { position: absolute; inset: 0; }
+    .back { overflow: hidden; background: var(--paper); transform-origin: 0 0; }
+    .back img { opacity: .1; }
+    .sheet img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .sheet h2 { position: absolute; left: 6cqw; right: 6cqw; top: 5cqw; margin: 0; font: 900 17.5cqw/.84 "Archivo", sans-serif; font-stretch: 64%; letter-spacing: -.015em; }
+    [data-pic="trumpet"] h2 { color: #b3151b; }
+    [data-pic="piano"] h2 { color: #fbf3dc; }
+    [data-pic="drum"] h2 { color: #5a0d33; }
+    [data-pic="singer"] h2 { color: #fff1d2; }
+    [data-pic="cello"] h2 { color: #17468f; }
+    [data-pic="tape"] h2 { color: #ff9a3d; }
+    .front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49.7%, #00000018 50%, transparent 50.6%), linear-gradient(transparent 49.8%, #ffffff24 50%, transparent 50.4%); }
+    .roll, .cast { position: absolute; inset: 0; pointer-events: none; }
+    .lift { position: absolute; inset: 0; filter: drop-shadow(0 6px 14px #06261c55); pointer-events: none; }
+    .side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 9vh 4vw 5vh 0; }
+    .side h1 { margin: 0; font: 900 clamp(48px, 7.4vw, 124px)/.86 "Archivo", sans-serif; font-stretch: 68%; letter-spacing: -.02em; }
+    .side ol { margin: 4vh 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+    .side li { border-bottom: 2px solid var(--ink); }
+    .side li button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-height: 48px; padding: 8px 4px; border: 0; background: none; color: inherit; font: 600 clamp(16px, 1.45vw, 21px)/1.2 "Archivo", sans-serif; text-align: left; cursor: pointer; transition: padding .25s, background .25s, color .25s; }
+    .side li button:hover { padding-left: 14px; }
+    .side li button[aria-current="true"] { padding-inline: 14px; background: var(--ink); color: var(--paper); }
+    .side span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .act { display: flex; gap: 12px; }
+    .act button { min-height: 52px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper); font: 700 17px/1 "Archivo", sans-serif; cursor: pointer; }
+    .act button + button { background: none; color: var(--ink); }
+    .act button:disabled { opacity: .45; cursor: default; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .stage { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+      .hang { margin-top: 68px; }
+      .side { padding: 6px 16px 16px; gap: 12px; }
+      .side h1 { font-size: clamp(30px, 10vw, 72px); }
+      .side ol { margin: 0; border: 0; }
+      .side li { display: none; border: 0; }
+      .side li:has([aria-current="true"]) { display: block; }
+      .side li button { min-height: 44px; }
+      .act button { flex: 1; padding: 0 10px; min-height: 48px; }
+    }
+    @media (max-height: 640px) and (orientation: portrait) { .side h1 { display: none; } }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .pile { left: calc(100% - 146px); }
+      .side { padding: 16px 20px 14px 0; }
+      .side h1 { font-size: 34px; }
+      .side ol { margin: 8px 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; border: 0; }
+      .side li { border-width: 1px; }
+      .side li button { min-height: 44px; font-size: 14px; padding-block: 4px; }
+      .side li button span { display: none; }
+      .act button { min-height: 44px; padding: 0 16px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="hang"><div class="pile" id="pile"><p class="bare">Bare wall. That was the whole season.</p></div></div>
+    <div class="side">
+      <h1>Pull a corner to see who plays next</h1>
+      <ol id="nights"></ol>
+      <div class="act"><button type="button" id="peel">Peel it off</button><button type="button" id="paste">Paste it back</button></div>
+    </div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/poster-peel.js"></script>
+</body>
+</html>

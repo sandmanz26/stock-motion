@@ -4,13 +4,13 @@ Last updated: 2026-12-26
 
 ## State
 
-- Twenty-seven pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
+- Thirty pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
 - Every page adapts to phones (portrait and landscape), tablets and small laptops. For pieces 01 to 09, the desktop layout at 1440x900 was compared before and after and did not change beyond animation timing.
 
 ## Responsive rules
 
 - Fixes sit at the end of each piece's `<style>`, under `/* responsive */`. Add new small-screen rules there.
-- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 27 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
+- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 30 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
 - Full-screen stages use `100dvh` on small screens so the mobile address bar does not hide the bottom controls.
 - `connected-stories.js` has separate photo positions for portrait screens (`tall`).
 - `drift-portfolio` uses its small-screen layout up to 1200px. The width is set in both the CSS and the JS (`mobile`), so change them together.
@@ -21,13 +21,14 @@ Last updated: 2026-12-26
 - Fifteen more were made for pieces 19 to 21, using 9.5 credits (31.5 of the 40 in total). Prefixes: `rp` pools, `ll` sandwich layers (blue background removed), `dd` house. `dd-mask.webp` marks everything in front of the sky and must stay the same size and position as the `dd` photos.
 - Seven more were made for pieces 22 and 23, using 3.75 credits (35.25 of the 40 in total). Prefixes: `fr` fruit, `fm` map. Dark Room reuses the `fw` photos.
 - Two sheets were made for pieces 25 and 26 and cut into 20 pictures, using 1.5 credits (36.75 of the 40 in total). Prefixes: `sw` seeds, `fd` cards.
+- One sheet was made for piece 30 and cut into six posters, using 0.75 credits (37.5 of the 40 in total). Prefix: `pp`. Letter Hunt reuses the `fr` fruit; Late Lamps has no pictures.
 - They are resized WebP, 760 to 1800 px wide. Pieces 01 to 09, 14, 16 and 17 keep their earlier images.
 
 ## Awwwards nominees
 
 The browser and curl still cannot open `www.awwwards.com` itself (connection reset, page status 502). A web-fetch agent can read many of its pages as text, with some 503 errors, and that gives the address of each live site.
 
-On 2026-12-26 the owner allowed six live sites and they were opened in Chromium: `discarchive.art`, `playback.design`, `monopo.paris`, `www.itsmarga.me` and `www.latentfilm.com` worked; `spark.ethanchiu.io` needs WebGPU and showed only its fallback page. Pieces 25 to 27 start from what was seen there. For pieces 10 to 24 only titles were read.
+On 2026-12-26 the owner allowed six live sites and they were opened in Chromium: `discarchive.art`, `playback.design`, `monopo.paris`, `www.itsmarga.me` and `www.latentfilm.com` worked; `spark.ethanchiu.io` needs WebGPU and showed only its fallback page. Pieces 25 to 30 start from what was seen there. Later the same day `monopo.paris` answered with a browser check, so piece 30 relies on the first visit. For pieces 10 to 24 only titles were read.
 
 | Piece | Starting idea | Nominee pages that list it |
 |---|---|---|
@@ -49,6 +50,9 @@ On 2026-12-26 the owner allowed six live sites and they were opened in Chromium:
 | 25 Seed Wave | 3D objects in a wave over a year ruler (seen live) | [DISC™](https://www.awwwards.com/sites/disctm-3d-cd-archive), nominee 2026-12-22 |
 | 26 Foil Deck | Stack of hologram cards (seen live) | [Playback 2026](https://www.awwwards.com/sites/playback-2026), nominee 2026-12-23 |
 | 27 Type Stretch | Word inside a design selection box (seen live) | [Marga Navarro element](https://www.awwwards.com/inspiration/hover-trails-and-mask-reveal-on-cursor-move-marga-navarro) |
+| 28 Letter Hunt | Field of letters that turn near the pointer and can be selected (seen live on the About page) | [Marga Navarro element](https://www.awwwards.com/inspiration/hover-trails-and-mask-reveal-on-cursor-move-marga-navarro) |
+| 29 Late Lamps | Film glow and moving grain around bright light (seen live) | Latent, `www.latentfilm.com` |
+| 30 Poster Peel | Tilted sheet of paper that slides away over colour (seen live); the peeling itself is our own | Monopo Paris, `monopo.paris` |
 
 Pieces 19 to 21 are our own ideas and do not start from a nominee.
 

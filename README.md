@@ -31,6 +31,9 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 25 | [Seed Wave](pieces/seed-wave.html) | Looping row of CSS 3D packets placed on a sine wave; the centred one turns to face you and flips. Curved month ruler. Drag with throw, wheel, keys, or click any packet or month. |
 | 26 | [Foil Deck](pieces/foil-deck.html) | Card fan laid out on an arc, 3D flip, pointer tilt and a foil layer (`mix-blend-mode: color-dodge`) that slides with it. Riffle shuffle between draws; no card twice in a row. |
 | 27 | [Type Stretch](pieces/type-stretch.html) | Selection box with nine handles driving a variable font: box width is solved to the `wdth` axis, height to size, slider to weight. Handles also work with arrow keys. |
+| 28 | [Letter Hunt](pieces/letter-hunt.html) | Word search built to fit the screen: lines snap to eight directions, letters turn and step aside for the pointer, found words flip and release a fruit. Full keyboard play. |
+| 29 | [Late Lamps](pieces/late-lamps.html) | WebGL shader that walks from each pixel to three draggable lamps to find soft shadows, plus a red film glow and grain that changes 12 times a second. Lamps are real buttons. Plain lettering if WebGL is missing. |
+| 30 | [Poster Peel](pieces/poster-peel.html) | Paper fold from any corner: the fold line is halfway between the corner and the pointer, `clip-path` cuts the sheet and a reflection matrix draws its back. Tap, drag, arrow keys or the programme list. |
 
 ## Run locally
 
