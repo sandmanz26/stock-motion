@@ -67,6 +67,13 @@
       ["Lagoon", "#7fdcd2", "#06312f", "#d63a6a", "c", 1.3, 1.7], ["Casino", "#0c4a2f", "#fff0c2", "#b3182a", "s", 0.8, 0.5], ["Lilac", "#cbb6ff", "#210a55", "#0f7a6c", "b", 1, 2.2]] },
     "type-stretch": { bg: "#ffd9f4", ink: "#2417e0", noFont: true, effect: ["Stretch", 1], looks: [
       ["Leaf", "#c8f09a", "#134a1c", "", "o", 0.6, 1.5], ["Signal", "#101010", "#ff5a36", "", "o", 1.8, 0.7], ["Clay", "#c9563a", "#fff0dc", "", "o", 1, 1.8]] },
+    "letter-hunt": { bg: "#1f4fe0", ink: "#fff3d6", map: { "#0b1a52": "dark" }, css: ".band { background: color-mix(in srgb, var(--sm-light) 25%, #fff); } .tray button { background: var(--sm-ink); color: var(--sm-bg); }", effect: ["Turn away", 1], looks: [
+      ["Leaf", "#cdeb8b", "#17380f", "", "s", 0.8, 1.8], ["Jam", "#8c1238", "#ffe3dc", "", "c", 1.3, 0.5], ["Night market", "#15122e", "#f5e9ff", "", "b", 1, 2.6]] },
+    "late-lamps": { bg: "#3a5a63", ink: "#ffe9cf", ac: "#ff3a12", names: ["Wall", "Text", "Glow"], keep: ["#0a0f14"], effect: ["Glow", 1], looks: [
+      ["Velvet", "#6b2440", "#ffe1ea", "#ff2a6d", "s", 0.6, 1.5], ["Harbour", "#1f4a7a", "#dff0ff", "#1fc4ff", "c", 1, 0.6], ["Absinthe", "#3f6330", "#f0ffd6", "#8dff2a", "b", 1.6, 2]] },
+    "poster-peel": { bg: "#07a56f", ink: "#06261c", ac: "#f6efdc", names: ["Wall", "Text", "Paper back"], map: { "#068a5d": "bg-84" },
+      css: ".side li button[aria-current='true'], .act button:first-child { color: var(--sm-bg); } .sheet h2 { --sm-font: \"Archivo\"; --sm-wd: 64%; --sm-wt: 900; --sm-ls: -.015em; --sm-fs: 1; --sm-ff: normal; }", effect: ["Curl", 1], looks: [
+      ["Brick", "#e2603f", "#2e0a04", "#ffe9b8", "c", 1.3, 1.6], ["Lavender", "#b9a5f0", "#1f0f4d", "#fff7ea", "s", 0.7, 0.6], ["Backstage", "#232a33", "#e9eef2", "#d9c7a0", "b", 1, 1.3]] },
   };
 
   const FONTS = {

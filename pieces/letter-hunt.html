@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Letter Hunt · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root {
+      --bg: #1f4fe0; --ink: #fff3d6; --deep: #0b1a52;
+      --lime: #b9f03c; --orange: #ff9a2e; --coconut: #f0cfa4;
+      --watermelon: #ff6b62; --mangosteen: #cf9bff; --dragonfruit: #ff7cc0;
+    }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+    .top { display: flex; justify-content: flex-end; align-items: center; min-height: 76px; padding: 12px 24px 8px 170px; }
+    .top h1 { margin: 0; font: 800 clamp(22px, 2.7vw, 40px)/1 "Archivo", sans-serif; font-stretch: 80%; letter-spacing: -.02em; text-align: right; }
+    .field { position: relative; margin: 0 52px 0 20px; /* the Looks tab sits on the right edge */ min-height: 0; overflow: hidden; overflow: clip; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .field:focus { outline: none; }
+    .letter { position: absolute; left: 0; top: 0; display: grid; place-items: center; font-weight: 700; line-height: 1; pointer-events: none; transition: color .15s; will-change: transform; }
+    .letter i { font-style: normal; display: block; }
+    .letter.on { color: var(--deep); }
+    .letter.at i { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 4px; }
+    .letter.at.on i { outline-color: var(--deep); }
+    .band { position: absolute; left: 0; top: 0; border-radius: 999px; background: var(--ink); transform-origin: 0 50%; pointer-events: none; }
+    .fly { position: absolute; left: 0; top: 0; width: 180px; height: 180px; margin: -90px; pointer-events: none; z-index: 5; }
+    .tray { display: flex; align-items: center; gap: 10px 22px; padding: 14px 24px 20px; }
+    .tray ul { display: flex; flex: 1; justify-content: space-between; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+    .tray li { display: flex; align-items: center; gap: 8px; font: 600 clamp(14px, 1.25vw, 18px)/1 "Archivo", sans-serif; }
+    .tray li img { width: clamp(40px, 4.4vw, 66px); aspect-ratio: 1; mix-blend-mode: luminosity; opacity: .5; transition: opacity .3s; }
+    .tray li.got img { mix-blend-mode: normal; opacity: 1; }
+    .tray li.got span { text-decoration: line-through; text-decoration-thickness: 2px; }
+    .tray button { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--ink); color: var(--deep); font: 700 16px/1 "Archivo", sans-serif; cursor: pointer; }
+    .tray button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 1080px) {
+      .tray { flex-wrap: wrap; }
+      .tray ul { flex: 1 0 100%; }
+      .tray button { margin-left: auto; }
+    }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .top { min-height: 72px; padding: 14px 16px 6px 160px; }
+      .top h1 { font-size: 20px; }
+      .field { margin: 0 48px 0 8px; }
+      .tray { padding: 10px 16px 14px; gap: 10px; }
+      .tray ul { display: grid; grid-template-columns: repeat(3, auto); }
+      .tray li { font-size: 14px; }
+      .tray li img { width: 32px; }
+      .tray button { width: 100%; min-height: 46px; }
+    }
+    @media (max-width: 360px) { .tray li { font-size: 12px; gap: 4px; } .tray li img { width: 20px; } .tray ul { gap: 6px 8px; } }
+    @media (max-height: 480px) {
+      .stage { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 190px; }
+      .top { min-height: 60px; padding: 8px 12px 4px 160px; }
+      .top h1 { font-size: 22px; }
+      .field { margin: 0 6px 8px 14px; }
+      .tray { grid-column: 2; grid-row: 1 / 3; flex-flow: column; align-items: stretch; padding: 12px 14px 12px 4px; gap: 8px; }
+      .tray ul { flex: 1; flex-direction: column; }
+      .tray li { font-size: 14px; }
+      .tray li img { width: 34px; }
+      .tray button { margin: 0; min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <header class="top"><h1 id="head">Six fruits are hiding. Drag across a name to pick it.</h1></header>
+    <div class="field" id="field" tabindex="0" role="application" aria-label="Letter grid. Arrow keys move, Enter starts and ends a word."></div>
+    <div class="tray">
+      <ul id="list"></ul>
+      <button type="button" id="help">Find one for me</button>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/variants.js"></script>
+  <script src="../assets/js/letter-hunt.js"></script>
+</body>
+</html>
