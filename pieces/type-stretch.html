@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Type Stretch · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bg: #ffd9f4; --ink: #2417e0; }
+    body { background: var(--bg); color: var(--ink); overflow: hidden; transition: background .5s, color .5s; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .sheet { position: relative; min-height: 0; overflow: hidden; overflow: clip; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .box { position: absolute; left: 0; top: 0; cursor: move; outline: 2px solid currentColor; }
+    .word { position: absolute; left: 0; top: 0; margin: 0; white-space: pre; line-height: 1; font-family: "Archivo", sans-serif; transform-origin: 0 0; }
+    .grip { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; touch-action: none; }
+    .grip::before { content: ""; position: absolute; inset: 14px; background: var(--bg); border: 2px solid var(--ink); transition: transform .2s, background .2s; }
+    .grip:hover::before, .grip:focus-visible::before, .grip.held::before { background: var(--ink); transform: scale(1.35); }
+    .grip:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+    .grip.rot::before { border-radius: 50%; }
+    .grip.rot::after { content: ""; position: absolute; left: 21px; top: 30px; width: 2px; height: 20px; background: var(--ink); pointer-events: none; }
+    .tag { position: absolute; left: 50%; top: calc(100% + 16px); transform: translateX(-50%); padding: 7px 10px; background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 16px 3vw 22px; }
+    .bar h1 { margin: 0 auto 0 0; font: 700 22px/1.1 "Archivo", sans-serif; letter-spacing: -.03em; }
+    .bar label { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+    .bar input[type="text"] { width: 190px; height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: none; color: inherit; font: 600 18px/1 "Archivo", sans-serif; }
+    .bar input[type="range"] { width: 190px; height: 48px; accent-color: var(--ink); }
+    .bar button { min-height: 48px; padding: 0 22px; border: 0; background: var(--ink); color: var(--bg); font: 600 16px/1 "Archivo", sans-serif; cursor: pointer; }
+    .bar :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .bar { display: grid; grid-template-columns: 1fr auto; padding: 14px 16px 18px; gap: 10px 14px; }
+      .bar h1 { grid-column: 1 / -1; font-size: 18px; }
+      .bar label { font-size: 15px; }
+      .bar label:has([type="range"]) { grid-column: 1 / -1; order: 3; }
+      .bar input[type="text"] { width: 100%; min-width: 0; }
+      .bar input[type="range"] { flex: 1; width: 100%; }
+    }
+    @media (max-height: 480px) {
+      .bar { padding: 6px 3vw 8px; gap: 8px 16px; flex-wrap: nowrap; }
+      .bar h1 { display: none; }
+      .bar input[type="text"], .bar input[type="range"] { height: 44px; width: 150px; }
+      .bar button { min-height: 44px; margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="sheet" id="sheet"><div class="box" id="box"><p class="word" id="word"></p><span class="tag" id="tag"></span></div></div>
+    <div class="bar">
+      <h1>Pull the corners. The letters follow.</h1>
+      <label>Word <input type="text" id="text" maxlength="14" autocomplete="off" spellcheck="false" /></label>
+      <label>Weight <input type="range" id="weight" min="100" max="900" step="10" /></label>
+      <button type="button" id="ink">Change ink</button>
+    </div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/type-stretch.js"></script>
+</body>
+</html>

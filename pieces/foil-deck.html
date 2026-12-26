@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foil Deck · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    body { background: #f4502a; color: #21060d; overflow: hidden; }
+    .stage { position: relative; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; perspective: 1600px; }
+    .words { position: absolute; left: 3vw; top: 13vh; width: 33vw; }
+    .words h1 { margin: 0; font: 800 clamp(44px, 6.6vw, 112px)/.86 "Archivo", sans-serif; letter-spacing: -.06em; word-spacing: .08em; }
+    .words p { margin: 22px 0 26px; max-width: 30ch; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; min-height: 4.2em; }
+    .words button { min-height: 54px; padding: 0 26px; border: 0; border-radius: 6px; background: #21060d; color: #fff; font: 600 17px/1 "Archivo", sans-serif; cursor: pointer; }
+    .words button:hover { background: #fff; color: #21060d; }
+    .words button:focus-visible, .card:focus-visible .turn { outline: 4px solid #21060d; outline-offset: 5px; }
+    .card { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.5); padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.3,.9,.25,1); outline: none; touch-action: none; }
+    .turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.35,.9,.3,1); border-radius: calc(var(--w) * .05); }
+    .card.up .turn { transform: rotateY(180deg); }
+    .side { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #21060d; }
+    .side.face { transform: rotateY(180deg); }
+    .side img { width: 100%; height: 100%; object-fit: cover; }
+    .side svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .foil { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .16; background: linear-gradient(112deg, #ff2f6d 0%, #ffd23c 14%, #4dffa1 28%, #35b7ff 42%, #a65bff 56%, #ff2f6d 70%, #ffd23c 84%, #4dffa1 100%); background-size: 320% 320%; background-position: calc(var(--mx, .3) * 100%) calc(var(--my, .3) * 100%); transition: opacity .5s; }
+    .card.up .foil { opacity: .3; }
+    .glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0; background: radial-gradient(circle at calc(var(--mx, .5) * 100%) calc(var(--my, .5) * 100%), #fff, transparent 55%); transition: opacity .4s; }
+    .card.up .glare { opacity: .9; }
+    @media (max-aspect-ratio: 1) {
+      .words { left: 16px; right: 16px; width: auto; top: 78px; }
+      .words h1 { font-size: 13.5vw; }
+      .words p { margin: 10px 0 0; font-size: 17px; min-height: 2.8em; max-width: 36ch; }
+      .words button { position: fixed; left: 16px; right: 16px; bottom: 18px; z-index: 60; }
+    }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .words { top: 72px; width: 36vw; }
+      .words h1 { font-size: 40px; }
+      .words p { margin: 10px 0 12px; font-size: 15px; min-height: 4.2em; }
+      .words button { min-height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="words"><div aria-live="polite"><h1 id="name"></h1><p id="text"></p></div><button type="button" id="again"></button></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/foil-deck.js"></script>
+</body>
+</html>

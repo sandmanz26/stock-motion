@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seed Wave · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    body { background: #c9f2df; color: #0c3b2c; overflow: hidden; }
+    .stage { position: relative; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .stage.held { cursor: grabbing; }
+    .space { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 40%; }
+    .wave { position: absolute; left: 50%; top: 0; transform-style: preserve-3d; }
+    .pack { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+    .pack > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 4px; }
+    .pack > div::after { content: ""; position: absolute; inset: 0; background: #0c3b2c; opacity: var(--dark, 0); }
+    .front { background: #fffdf6; transform: translateZ(5px); container-type: inline-size; }
+    .front h2 { position: absolute; left: 6%; top: 0; height: 19%; margin: 0; display: flex; align-items: center; font: 800 15.5cqw/1 "Archivo", sans-serif; font-stretch: 78%; letter-spacing: -.04em; white-space: nowrap; }
+    .front img { position: absolute; left: 0; bottom: 0; width: 100%; height: 81%; object-fit: cover; }
+    .back { background: #fffdf6; transform: rotateY(180deg) translateZ(5px); container-type: inline-size; }
+    .back dl { margin: 0; padding: 9% 8%; font-size: max(12px, 8.2cqw); line-height: 1.25; }
+    .back dt { opacity: .7; }
+    .back dd { margin: 0 0 6%; font-weight: 700; font-size: 1.28em; letter-spacing: -.02em; }
+    .pack i { position: absolute; top: 1px; bottom: 1px; left: 50%; width: 10px; margin-left: -5px; background: #d9d3c1; }
+    .pack i:first-of-type { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px)); }
+    .pack i:last-of-type { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 1px)); }
+    .rule { position: absolute; left: 0; right: 0; bottom: 150px; height: 60px; }
+    .rule button { position: absolute; left: 50%; top: 0; width: 84px; height: 48px; margin-left: -42px; padding: 18px 0 0; border: 0; background: none; color: inherit; font: 600 15px/1 "Archivo", sans-serif; cursor: pointer; }
+    .rule button::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 12px; margin-left: -1px; background: currentColor; }
+    .rule button[aria-current] { color: #d0321a; }
+    .rule button[aria-current]::before { height: 15px; width: 4px; margin-left: -2px; }
+    .rule button:focus-visible { outline: 3px solid #0c3b2c; }
+    .foot { position: absolute; left: 3vw; right: 3vw; bottom: 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .foot h1 { margin: 0; font: 800 clamp(34px, 5.4vw, 84px)/.9 "Archivo", sans-serif; letter-spacing: -.055em; }
+    .foot p { margin: 8px 0 0; font-size: 18px; line-height: 1.35; }
+    .turn { flex: none; min-height: 54px; min-width: 150px; padding: 0 24px; border: 0; border-radius: 27px; background: #0c3b2c; color: #fff; font: 600 17px/1 "Archivo", sans-serif; cursor: pointer; }
+    .turn:hover { background: #d0321a; }
+    .turn:focus-visible { outline: 3px solid #0c3b2c; outline-offset: 3px; }
+    @media (max-width: 760px) and (orientation: portrait) {
+      .rule { bottom: 176px; }
+      .foot { left: 16px; right: 16px; bottom: 20px; flex-direction: column; align-items: stretch; gap: 14px; }
+      .foot h1 { font-size: 38px; }
+      .foot p { font-size: 16px; }
+    }
+    @media (max-height: 480px) {
+      .rule { bottom: 62px; height: 46px; }
+      .foot { bottom: 10px; align-items: center; }
+      .foot h1 { font-size: 26px; }
+      .foot p { margin-top: 2px; font-size: 14px; }
+      .turn { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="space"><div class="wave" id="wave"></div></div>
+    <div class="rule" id="rule" role="group" aria-label="Month to sow"></div>
+    <div class="foot"><div aria-live="polite"><h1 id="name"></h1><p id="text"></p></div><button type="button" class="turn" id="turn">Turn over</button></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/seed-wave.js"></script>
+</body>
+</html>

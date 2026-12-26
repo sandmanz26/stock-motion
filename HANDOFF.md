@@ -4,13 +4,13 @@ Last updated: 2026-12-26
 
 ## State
 
-- Twenty-four pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
+- Twenty-seven pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
 - Every page adapts to phones (portrait and landscape), tablets and small laptops. For pieces 01 to 09, the desktop layout at 1440x900 was compared before and after and did not change beyond animation timing.
 
 ## Responsive rules
 
 - Fixes sit at the end of each piece's `<style>`, under `/* responsive */`. Add new small-screen rules there.
-- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 24 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
+- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 27 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
 - Full-screen stages use `100dvh` on small screens so the mobile address bar does not hide the bottom controls.
 - `connected-stories.js` has separate photo positions for portrait screens (`tall`).
 - `drift-portfolio` uses its small-screen layout up to 1200px. The width is set in both the CSS and the JS (`mobile`), so change them together.
@@ -20,11 +20,14 @@ Last updated: 2026-12-26
 - Forty photos were generated with Higgsfield for pieces 10, 11, 12, 13, 15 and 18, using 22 of the 40 credits the owner allowed on 2026-12-25. Prefixes: `fw` field work, `ho` hotel, `dye` cloth, `wr` homeware, `nm` night market, `pr` prints.
 - Fifteen more were made for pieces 19 to 21, using 9.5 credits (31.5 of the 40 in total). Prefixes: `rp` pools, `ll` sandwich layers (blue background removed), `dd` house. `dd-mask.webp` marks everything in front of the sky and must stay the same size and position as the `dd` photos.
 - Seven more were made for pieces 22 and 23, using 3.75 credits (35.25 of the 40 in total). Prefixes: `fr` fruit, `fm` map. Dark Room reuses the `fw` photos.
+- Two sheets were made for pieces 25 and 26 and cut into 20 pictures, using 1.5 credits (36.75 of the 40 in total). Prefixes: `sw` seeds, `fd` cards.
 - They are resized WebP, 760 to 1800 px wide. Pieces 01 to 09, 14, 16 and 17 keep their earlier images.
 
 ## Awwwards nominees
 
-The live sites have **not** been seen yet. `www.awwwards.com` was added to the environment's allowed hosts, but connections from the browser and curl were still cut off during the TLS handshake (page status 502). Only element titles, read through web search, were available.
+The browser and curl still cannot open `www.awwwards.com` itself (connection reset, page status 502). A web-fetch agent can read many of its pages as text, with some 503 errors, and that gives the address of each live site.
+
+On 2026-12-26 the owner allowed six live sites and they were opened in Chromium: `discarchive.art`, `playback.design`, `monopo.paris`, `www.itsmarga.me` and `www.latentfilm.com` worked; `spark.ethanchiu.io` needs WebGPU and showed only its fallback page. Pieces 25 to 27 start from what was seen there. For pieces 10 to 24 only titles were read.
 
 | Piece | Starting idea | Nominee pages that list it |
 |---|---|---|
@@ -43,6 +46,10 @@ The live sites have **not** been seen yet. `www.awwwards.com` was added to the e
 | 23 Fold Map | 3D folding, drag to reveal | ["Typography With 3D Folding Effect" in Hot Right Now](https://www.awwwards.com/awwwards/collections/hot-right-now/), [Go Love Yourself element](https://www.awwwards.com/inspiration/go-love-yourself-drag-to-reveal) |
 | 24 Dark Room | Press and hold | [Cowboy Bikes element](https://www.awwwards.com/inspiration/cowboys-u-s-launch-press-and-hold-interaction), [Press and hold to discover the team](https://www.awwwards.com/inspiration/press-and-hold-to-discover-the-team) |
 
+| 25 Seed Wave | 3D objects in a wave over a year ruler (seen live) | [DISC™](https://www.awwwards.com/sites/disctm-3d-cd-archive), nominee 2026-12-22 |
+| 26 Foil Deck | Stack of hologram cards (seen live) | [Playback 2026](https://www.awwwards.com/sites/playback-2026), nominee 2026-12-23 |
+| 27 Type Stretch | Word inside a design selection box (seen live) | [Marga Navarro element](https://www.awwwards.com/inspiration/hover-trails-and-mask-reveal-on-cursor-move-marga-navarro) |
+
 Pieces 19 to 21 are our own ideas and do not start from a nominee.
 
 "Element" links are Awwwards inspiration entries, not confirmed nominees.
@@ -51,7 +58,7 @@ The motion, layout, copy and code in these pieces are our own; they do not repro
 
 ## Next
 
-- Open the nominees' homepages once they are reachable (each site's own domain must be allowed too, or use a browser on a computer), then compare and add more pieces.
+- To study another nominee, get its live address with a web-fetch agent, then ask the owner to allow that exact host.
 - Rebuild techniques only. Do not copy a site's code, brand or assets.
 - Each new piece needs: `pieces/<name>.html`, `assets/js/<name>.js`, a row in `index.html` and `README.md`, and an updated count in the `claude:search` description.
 - Do not change existing pieces while adding new ones.

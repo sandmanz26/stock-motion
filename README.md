@@ -28,6 +28,9 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 22 | [Fruit Toss](pieces/fruit-toss.html) | Small position-based physics solver (no library): circles with gravity, stacking, rolling and throwing, plus a crate with solid sides. Buttons add fruit without dragging. |
 | 23 | [Fold Map](pieces/fold-map.html) | Seven CSS 3D panels chained at their creases, with paper backs and angle-based shading. Drag, wheel, keys or buttons; it always rests on a crease and follows the open edge on phones. |
 | 24 | [Dark Room](pieces/dark-room.html) | Press and hold (pointer, touch, Space or Enter). `invert` + `brightness` + `invert` darkens shadows first, like a real print; `mix-blend-mode: multiply` makes the red light. |
+| 25 | [Seed Wave](pieces/seed-wave.html) | Looping row of CSS 3D packets placed on a sine wave; the centred one turns to face you and flips. Curved month ruler. Drag with throw, wheel, keys, or click any packet or month. |
+| 26 | [Foil Deck](pieces/foil-deck.html) | Card fan laid out on an arc, 3D flip, pointer tilt and a foil layer (`mix-blend-mode: color-dodge`) that slides with it. Riffle shuffle between draws; no card twice in a row. |
+| 27 | [Type Stretch](pieces/type-stretch.html) | Selection box with nine handles driving a variable font: box width is solved to the `wdth` axis, height to size, slider to weight. Handles also work with arrow keys. |
 
 ## Run locally
 
