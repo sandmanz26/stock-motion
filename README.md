@@ -25,6 +25,9 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 19 | [Ripple Pool](pieces/ripple-pool.html) | WebGL shader bent by a small height-field water simulation. The title is drawn into the water. Pools change with a spreading ring. Plain photo if WebGL is missing. |
 | 20 | [Layer Lift](pieces/layer-lift.html) | Sticky scroll through seven cut-out layers: they separate, take turns in focus with a background colour each, then restack with a squash. Plain list for reduced motion. |
 | 21 | [Day Dial](pieces/day-dial.html) | Four matching photos blended by hour. Drag, wheel or arrow keys turn a 24-hour dial (`role="slider"`). A CSS mask puts the clock behind the house. |
+| 22 | [Fruit Toss](pieces/fruit-toss.html) | Small position-based physics solver (no library): circles with gravity, stacking, rolling and throwing, plus a crate with solid sides. Buttons add fruit without dragging. |
+| 23 | [Fold Map](pieces/fold-map.html) | Seven CSS 3D panels chained at their creases, with paper backs and angle-based shading. Drag, wheel, keys or buttons; it always rests on a crease and follows the open edge on phones. |
+| 24 | [Dark Room](pieces/dark-room.html) | Press and hold (pointer, touch, Space or Enter). `invert` + `brightness` + `invert` darkens shadows first, like a real print; `mix-blend-mode: multiply` makes the red light. |
 
 ## Run locally
 

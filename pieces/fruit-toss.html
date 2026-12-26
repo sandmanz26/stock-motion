@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fruit Toss · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    body { background: #2b0b3f; color: #2b0b3f; overflow: hidden; }
+    .shop { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .yard { position: relative; min-height: 0; overflow: hidden; background: #b7c8ff; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+    .yard.held { cursor: grabbing; }
+    .yard h1 { position: absolute; left: 0; right: 0; top: 74px; margin: 0; text-align: center; font: 900 min(12.6vw, 34vh)/.8 "Archivo", sans-serif; font-stretch: 88%; letter-spacing: -.055em; word-spacing: .12em; color: #4a3df0; pointer-events: none; }
+    .yard img { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; will-change: transform; }
+    .crate { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); pointer-events: none; }
+    .crate i { position: absolute; left: 0; right: 0; height: 27%; background: #ffb52e; border-radius: 3px; }
+    .crate i:nth-child(1) { bottom: 2%; }
+    .crate i:nth-child(2) { bottom: 36%; }
+    .crate i:nth-child(3) { bottom: 70%; }
+    .crate::before, .crate::after { content: ""; position: absolute; top: 0; bottom: 0; width: 20px; background: #e8920c; border-radius: 3px; z-index: 1; }
+    .crate::before { left: 0; }
+    .crate::after { right: 0; }
+    .crate.back { opacity: 1; }
+    .crate.back i { background: #a85f07; }
+    .crate.front { z-index: 5; }
+    .crate.front i:nth-child(3) { display: none; }
+    .crate.tip { animation: tip .5s; }
+    @keyframes tip { 30% { transform: translateX(-50%) rotate(-5deg); } 60% { transform: translateX(-50%) rotate(4deg); } }
+    .till { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 14px 28px; align-items: center; padding: 16px 3vw 20px; color: #fff; }
+    .till p { margin: 0; font-size: 17px; line-height: 1.35; }
+    .till strong { display: block; font: 800 30px/1.1 "Archivo", sans-serif; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .adds { display: flex; gap: 8px; }
+    .adds button { display: grid; justify-items: center; gap: 4px; min-width: 74px; min-height: 66px; padding: 6px; border: 0; border-radius: 10px; background: #43195f; color: #fff; font: 500 13px/1.1 "Archivo", sans-serif; cursor: pointer; }
+    .adds img { width: 34px; height: 34px; }
+    .adds button:hover { background: #5c2a7e; }
+    .empty { min-height: 66px; padding: 0 22px; border: 0; border-radius: 10px; background: #ffb52e; color: #2b0b3f; font: 700 16px/1.1 "Archivo", sans-serif; cursor: pointer; }
+    .empty:hover { background: #ffc860; }
+    .till button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (max-width: 960px) {
+      .till { grid-template-columns: 1fr auto; padding: 12px 16px 16px; }
+      .adds { grid-column: 1 / -1; order: 3; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+      .adds button { min-width: 0; padding: 6px 2px; font-size: 11px; }
+      .empty { min-height: 48px; }
+    }
+    @media (max-width: 960px) and (orientation: portrait) { .yard h1 { font-size: 23vw; } }
+    @media (max-width: 560px) { .adds button { font-size: 0; min-height: 52px; } .adds img { width: 38px; height: 38px; } }
+    @media (max-height: 480px) {
+      .till { grid-template-columns: 1fr auto auto; padding: 6px 12px 8px; gap: 10px; }
+      .till p { font-size: 12px; } .till strong { font-size: 18px; }
+      .adds { grid-column: auto; order: 0; display: flex; }
+      .adds button { min-height: 46px; min-width: 50px; font-size: 0; }
+      .empty { min-height: 46px; padding: 0 12px; font-size: 14px; }
+      .yard h1 { top: 14px; font-size: 24vh; padding-left: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shop">
+    <div class="yard" id="yard"><h1>Pick your own</h1><div class="crate back"><i></i><i></i><i></i></div><div class="crate front"><i></i><i></i><i></i></div></div>
+    <div class="till">
+      <p aria-live="polite"><strong id="sum"></strong><span id="list"></span></p>
+      <div class="adds" id="adds" role="group" aria-label="Add fruit"></div>
+      <button type="button" class="empty" id="empty">Tip it out</button>
+    </div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/fruit-toss.js"></script>
+</body>
+</html>
