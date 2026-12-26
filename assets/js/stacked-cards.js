@@ -30,12 +30,12 @@
 
   let pos = scrollY;
   function frame() {
-    pos += (scrollY - pos) * (still ? 1 : 0.18);
+    pos += (scrollY - pos) * (still ? 1 : SM.k(0.18));
     els.forEach((e, i) => {
       // each card that lands on top pushes the ones below further back
       let depth = 0;
       for (let k = i + 1; k < els.length; k++) depth += clamp((pos - stops[k] + step * 0.75) / (step * 0.75));
-      const lean = still ? 0 : Math.min(depth, 1) * (i % 2 ? 1.1 : -1.1);
+      const lean = still ? 0 : Math.min(depth, 1) * (i % 2 ? 1.1 : -1.1) * SM.a;
       e.style.transform = `scale(${1 - depth * 0.045}) rotate(${lean}deg)`;
       e.style.filter = depth > 0.01 ? `brightness(${1 - Math.min(depth, 2) * 0.12})` : "none";
       const enter = clamp((pos - stops[i] + innerHeight) / (innerHeight * 1.4));
@@ -43,6 +43,9 @@
     });
     requestAnimationFrame(frame);
   }
+  const tint = () => els.forEach((e, i) => { e.style.background = SM.c(cards[i].bg); e.style.color = SM.c(cards[i].fg); });
+  addEventListener("sm:change", tint);
+  if (SM.on) tint();
   addEventListener("resize", measure);
   document.fonts.ready.then(measure);
   measure();

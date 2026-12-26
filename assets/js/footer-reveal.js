@@ -36,12 +36,12 @@
     cells.forEach((c, i) => {
       const at = (i + 0.5) / n;
       // with no pointer, a slow wave keeps the word breathing
-      const near = pointer === null ? (still ? 0 : 0.35 + 0.35 * Math.sin(now / 1100 - i * 1.3)) : Math.exp(-Math.pow((pointer - at) * 3.2, 2)) * 2.4;
-      grow[i] += (1 + near - grow[i]) * 0.09;
+      const near = pointer === null ? (still ? 0 : 0.35 + 0.35 * Math.sin((now * SM.speed) / 1100 - i * 1.3)) : Math.exp(-Math.pow((pointer - at) * 3.2, 2)) * 2.4;
+      grow[i] += (1 + near * SM.a - grow[i]) * SM.k(0.09);
       c.style.flexGrow = grow[i].toFixed(4);
       const t = Math.min(1, Math.max(0, (open - 0.3 - i * 0.07) / 0.45));
       const goal = 1 - Math.pow(1 - t, 3);
-      rise[i] += (goal - rise[i]) * 0.16;
+      rise[i] += (goal - rise[i]) * SM.k(0.16);
       art[i].style.transform = `scaleY(${rise[i].toFixed(4)})`;
     });
     requestAnimationFrame(frame);

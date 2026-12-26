@@ -24,8 +24,8 @@
 
   function fill(i) {
     const p = prints[i];
-    detail.style.setProperty("--tint", p.tint);
-    detail.style.setProperty("--deep", p.deep);
+    detail.style.setProperty("--tint", SM.c(p.tint));
+    detail.style.setProperty("--deep", SM.c(p.deep));
     $("dImg").src = src(p);
     $("dImg").alt = p.t;
     $("dTitle").innerHTML = [...p.t].map((c, k) => `<span aria-hidden="true" style="--i:${k}">${c}</span>`).join("");
@@ -42,7 +42,7 @@
     f.innerHTML = `<img src="${src(prints[i])}" alt="" />`;
     root.appendChild(f);
     const box = (r, rad) => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: `${rad}px` });
-    await f.animate([box(from, r1), box(to, r2)], { duration: still ? 1 : 850, easing: ease, fill: "forwards" }).finished;
+    await f.animate([{ ...box(from, r1), transform: "rotate(0deg)" }, { transform: `rotate(${8 * SM.a}deg)`, offset: 0.5 }, { ...box(to, r2), transform: "rotate(0deg)" }], { duration: still ? 1 : 850, easing: ease, fill: "forwards" }).finished;
     return f;
   }
   const heroBox = () => ({ left: 0, top: 0, width: detail.clientWidth || innerWidth, height: hero.offsetHeight });
@@ -54,7 +54,7 @@
     tiles[i].classList.add("picked");
     root.classList.add("away");
     root.style.transition = "background .7s";
-    root.style.background = prints[i].tint;
+    root.style.background = SM.c(prints[i].tint);
     fill(i);
     const f = await fly(i, from, heroBox(), 6, 0);
     detail.classList.add("on");
@@ -97,13 +97,13 @@
     busy = true;
     const w = document.createElement("figure");
     w.className = "fly";
-    w.style.cssText = `inset:0;background:${prints[i].tint}`;
+    w.style.cssText = `inset:0;background:${SM.c(prints[i].tint)}`;
     w.innerHTML = `<img src="${src(prints[i])}" alt="" style="height:${hero.offsetHeight}px" />`;
     root.appendChild(w);
     await w.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)" }], { duration: still ? 1 : 800, easing: ease, fill: "forwards" }).finished;
     detail.classList.remove("in");
     tiles.forEach((t, k) => t.classList.toggle("picked", k === i));
-    root.style.background = prints[i].tint;
+    root.style.background = SM.c(prints[i].tint);
     fill(i);
     await $("dImg").decode().catch(() => {});
     detail.offsetWidth; // restart the title
@@ -134,5 +134,11 @@
   $("next").addEventListener("click", () => visit(`#${prints[(open + 1) % prints.length].id}`));
   addEventListener("popstate", sync);
   addEventListener("keydown", (e) => e.key === "Escape" && open >= 0 && visit(""));
+  addEventListener("sm:change", () => {
+    if (open < 0) return;
+    root.style.background = SM.c(prints[open].tint);
+    detail.style.setProperty("--tint", SM.c(prints[open].tint));
+    detail.style.setProperty("--deep", SM.c(prints[open].deep));
+  });
   if (wanted() >= 0) sync();
 })();

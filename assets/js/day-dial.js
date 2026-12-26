@@ -54,6 +54,8 @@
     $("ring").style.transform = `rotate(${-hour * 15}deg)`;
     const mins = Math.floor(h * 60 + 0.001) % 1440;
     const text = String(Math.floor(mins / 60)).padStart(2, "0") + String(mins % 60).padStart(2, "0");
+    const lean = still ? 0 : Math.max(-1, Math.min(1, goal - hour)) * -16 * SM.a;
+    digits.forEach((d) => (d.style.transform = Math.abs(lean) > 0.1 ? `skewX(${lean}deg)` : ""));
     if (text === shown) return;
     shown = text;
     digits.forEach((d, i) => (d.textContent = text[i]));
@@ -81,8 +83,8 @@
   function tick(t) {
     const dt = Math.min(0.05, (t - before) / 1000);
     before = t;
-    if (playing) goal += dt * 1.5; // a full day in sixteen seconds
-    hour += (goal - hour) * (still ? 1 : 1 - Math.exp(-dt * 5));
+    if (playing) goal += dt * 1.5 * SM.speed; // a full day in sixteen seconds
+    hour += (goal - hour) * (still ? 1 : 1 - Math.exp(-dt * 5 * SM.speed));
     if (!playing && !held && Math.abs(goal - hour) < 0.002) { hour = goal; awake = false; }
     render();
     if (awake) requestAnimationFrame(tick);

@@ -100,10 +100,10 @@
     const centres = photos.map((ph, i) => {
       const cx = portrait ? tall[i][0] : ph.cx;
       const cy = portrait ? ((below + tall[i][1] * (H - below - 60)) / H) * 100 : ph.cy;
-      const spread = 1 + (1 - intro) * 0.45; // cards drift in from the edges
+      const spread = 1 + (1 - intro) * 0.45 * SM.a; // cards drift in from the edges
       let x = (50 + (cx - 50) * spread) / 100 * W;
       let y = (45 + (cy - 45) * spread) / 100 * H;
-      y += (0.5 - p) * ph.depth * H * (portrait ? 0.03 : H <= 500 ? 0.06 : 0.16);
+      y += (0.5 - p) * ph.depth * SM.a * H * (portrait ? 0.03 : H <= 500 ? 0.06 : 0.16);
       x += Math.sin(p * Math.PI * 2 + i) * ph.depth * 6;
       const isActive = i === active;
       const s = (0.88 + intro * 0.12) * (isActive && !ph.hero ? 1.08 : 1);

@@ -24,7 +24,7 @@
     current = i;
     imgs[i].style.zIndex = String(++top);
     if (still) return;
-    imgs[i].animate([{ clipPath: from, transform: "scale(1.2)" }, { clipPath: "inset(0)", transform: "none" }], { duration: 650, easing: "cubic-bezier(.7,0,.15,1)" });
+    imgs[i].animate([{ clipPath: from, transform: `scale(${1 + 0.2 * SM.a})` }, { clipPath: "inset(0)", transform: "none" }], { duration: 650, easing: "cubic-bezier(.7,0,.15,1)" });
   }
 
   // letters shuffle, then settle from left to right
@@ -34,7 +34,7 @@
     clearInterval(el.timer);
     let n = 0;
     el.timer = setInterval(() => {
-      n += 0.6;
+      n += 0.6 * SM.speed;
       el.textContent = [...text].map((c, k) => (k < n || c === " " ? c : set[Math.floor(Math.random() * set.length)])).join("");
       if (n >= text.length) clearInterval(el.timer);
     }, 28);

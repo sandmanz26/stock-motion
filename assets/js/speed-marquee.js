@@ -63,12 +63,12 @@
     if (paused && idle < 0.01) idle = 0;
     push *= Math.pow(0.94, dt);
     if (Math.abs(push) < 0.01) push = 0;
-    slant += (Math.max(-24, Math.min(24, push * 0.7)) - slant) * 0.14 * dt;
+    slant += (Math.max(-24, Math.min(24, push * 0.7 * SM.a)) - slant) * 0.14 * dt;
     if (!push && Math.abs(slant) < 0.02) slant = 0;
     els.forEach((el, i) => {
       const r = rows[i];
       const s = state[i];
-      s.x += r.dir * r.speed * (idle * 1.2 + push * 0.55) * dt;
+      s.x += r.dir * r.speed * (idle * 1.2 * SM.speed + push * 0.55) * dt;
       s.x = ((s.x % s.unit) + s.unit) % s.unit; // 0..unit
       el.firstChild.style.transform = `translate3d(${s.x - s.unit}px,0,0) skewX(${-r.dir * slant}deg)`;
     });

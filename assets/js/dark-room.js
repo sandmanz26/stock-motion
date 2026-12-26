@@ -41,7 +41,7 @@
   let before = 0;
   function tick(t) {
     if (mode !== "down") return;
-    time = Math.min(6.5, time + Math.min(0.05, (t - before) / 1000));
+    time = Math.min(6.5, time + Math.min(0.05, (t - before) / 1000) * SM.speed);
     before = t;
     show();
     if (time >= 6.5) up();

@@ -91,7 +91,7 @@
 
   function frame() {
     const prev = pos;
-    pos += (target - pos) * 0.09;
+    pos += (target - pos) * SM.k(0.09);
     if (Math.abs(target - pos) < 0.0005) pos = target;
     vel += ((pos - prev) - vel) * 0.2;
     const bend = Math.max(-1, Math.min(1, vel * 18)); // faster scroll, more bend
@@ -111,10 +111,10 @@
       const x = d * W * (mobile ? 0.1 : 0.2) + d * d * (mobile ? 0 : 18);
       const y = -d * H * (mobile ? 0.42 : 0.4);
       const z = -ad * 260;
-      const ry = -d * 24 + bend * 14;
-      const rx = d * 12 - bend * 8;
-      const rz = -d * 7;
-      const sk = bend * 10;
+      const ry = (-d * 24 + bend * 14) * SM.a;
+      const rx = (d * 12 - bend * 8) * SM.a;
+      const rz = -d * 7 * SM.a;
+      const sk = bend * 10 * SM.a;
       const s = 1 - Math.min(ad, 3) * 0.06;
       el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg) skewY(${sk}deg) scale(${s})`;
       el.style.opacity = String(Math.max(0, Math.min(1, 3.2 - ad)));

@@ -153,7 +153,7 @@
 
     // 1. outline draws in
     // draws itself on load, then scroll carries it the rest of the way
-    const loadT = clamp((performance.now() - t0) / 1800) * 0.55;
+    const loadT = clamp((performance.now() - t0) / SM.ms(1800)) * 0.55;
     const draw = Math.max(easeInOut(loadT), easeInOut(range(p, 0.0, 0.2)));
     if (loadT < 0.55) requestAnimationFrame(update);
     outlineTexts.forEach(({ el, i }) => {
@@ -177,7 +177,7 @@
     circle.setAttribute("cx", focus.x);
     circle.setAttribute("cy", focus.y);
     circle.setAttribute("r", grow * 2000);
-    const imgScale = 1.25 - 0.25 * range(p, 0.4, 0.85);
+    const imgScale = 1 + 0.25 * SM.a - 0.25 * SM.a * range(p, 0.4, 0.85);
     const imgTf = `translate(800 500) scale(${imgScale}) translate(-800 -500)`;
     fullImg.setAttribute("transform", imgTf);
     letterImg.setAttribute("transform", imgTf);

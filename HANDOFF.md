@@ -15,6 +15,16 @@ Last updated: 2026-12-26
 - `connected-stories.js` has separate photo positions for portrait screens (`tall`).
 - `drift-portfolio` uses its small-screen layout up to 1200px. The width is set in both the CSS and the JS (`mobile`), so change them together.
 
+## Looks (variants)
+
+- `assets/js/variants.js` loads before each piece's own script and adds the Looks tab: Original, three more ready looks, and Custom. It is one shared file, so a change there reaches every piece.
+- Original touches nothing on the page. Compared with the version before looks existed, 24 of 27 pieces were pixel-identical at 1440x900 with reduced motion; Drift Portfolio, Gallery Room and Name Wheel keep moving, so their screenshots differ slightly from run to run.
+- For the other looks, the page's inline `<style>` is rewritten once so its colours and headline fonts hang on `--sm-*` variables. Colours between background and text keep their place between the new ones.
+- Pieces use `SM.k()`, `SM.ms()`, `SM.speed` and `SM.a` for motion and `SM.c()` for scene colours. CSS transitions and Web Animations follow the speed without extra code.
+- A new piece needs a row in the `PIECES` table, the script tag, and `SM.a` in its main effect. Without a row the tab does not appear.
+- Custom changes colours, headline letters, speed and effect. It does not change copy or pictures.
+- Type Stretch has no letter choice (it needs Archivo's width axis). Image Trail has no text colour (its headline inverts the background).
+
 ## Images
 
 - Forty photos were generated with Higgsfield for pieces 10, 11, 12, 13, 15 and 18, using 22 of the 40 credits the owner allowed on 2026-12-25. Prefixes: `fw` field work, `ho` hotel, `dye` cloth, `wr` homeware, `nm` night market, `pr` prints.
@@ -60,5 +70,5 @@ The motion, layout, copy and code in these pieces are our own; they do not repro
 
 - To study another nominee, get its live address with a web-fetch agent, then ask the owner to allow that exact host.
 - Rebuild techniques only. Do not copy a site's code, brand or assets.
-- Each new piece needs: `pieces/<name>.html`, `assets/js/<name>.js`, a row in `index.html` and `README.md`, and an updated count in the `claude:search` description.
+- Each new piece needs: `pieces/<name>.html`, `assets/js/<name>.js`, a row in `index.html` and `README.md`, a row in `PIECES` in `assets/js/variants.js`, and an updated count in the `claude:search` description.
 - Do not change existing pieces while adding new ones.

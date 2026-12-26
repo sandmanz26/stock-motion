@@ -179,10 +179,11 @@
 
   function loop() {
     if (!dragging) {
-      camX += vx;
-      camY += vy;
-      vx *= 0.93;
-      vy *= 0.93;
+      const glide = 1 - 0.07 / Math.max(0.3, SM.a); // how long the wall keeps moving after a throw
+      camX += vx * SM.speed;
+      camY += vy * SM.speed;
+      vx *= glide;
+      vy *= glide;
       if (Math.abs(vx) < 0.01) vx = 0;
       if (Math.abs(vy) < 0.01) vy = 0;
     }

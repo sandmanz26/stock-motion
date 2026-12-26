@@ -21,18 +21,20 @@
   let turn = null; // the change in progress: { to, x, y, t }
   let last = { x: 0.5, y: 0.5 };
 
+  const inkOf = (p) => (SM.on ? SM.ac : p.ink);
   function label(i) {
     const p = pools[i];
     const root = document.documentElement.style;
-    root.setProperty("--bar", p.bar);
-    root.setProperty("--on", p.on);
+    root.setProperty("--bar", SM.on ? SM.bg : p.bar);
+    root.setProperty("--on", SM.on ? SM.ink : p.on);
     $("title").textContent = p.t.join(" ");
-    $("title").style.color = p.ink;
+    $("title").style.color = inkOf(p);
     $("text").textContent = p.d;
     $("flat").src = src(p);
     buttons.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   }
   label(0);
+  addEventListener("sm:change", () => label(turn ? turn.to : now));
 
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", { antialias: false });
@@ -45,16 +47,16 @@
 
   const vs = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
   const fs = `precision highp float;varying vec2 v;
-    uniform sampler2D a,b,ta,tb,w;uniform vec3 ca,cb;uniform vec2 fit,box,o;uniform float front,on;
+    uniform sampler2D a,b,ta,tb,w;uniform vec3 ca,cb;uniform vec2 fit,box,o;uniform float front,on,amt;
     vec3 page(sampler2D i,sampler2D t,vec3 c,vec2 u){vec3 k=texture2D(i,(u-.5)*fit+.5).rgb;return mix(k,c,texture2D(t,u).a);}
     void main(){
       vec2 n=(texture2D(w,v).rg-.50196)*2.;
       vec2 d=(v-o)*box;float r=length(d);
       float ring=exp(-pow((r-front)/.09,2.))*on;
-      vec2 u=v+(n*.055+normalize(d+1e-4)*ring*.07)/box;
+      vec2 u=v+(n*.055*amt+normalize(d+1e-4)*ring*.07)/box;
       float m=on*(1.-smoothstep(front-.012,front+.012,r+(n.x+n.y)*.12));
       vec3 c=mix(page(a,ta,ca,u),page(b,tb,cb,u),m);
-      gl_FragColor=vec4(c+(n.x+n.y)*.28+ring*.12,1.);
+      gl_FragColor=vec4(c+(n.x+n.y)*.28*amt+ring*.12,1.);
     }`;
   const prog = gl.createProgram();
   for (const [type, code] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -72,7 +74,7 @@
   gl.bindAttribLocation(prog, 0, "p");
   gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
   const U = (n) => gl.getUniformLocation(prog, n);
-  const u = Object.fromEntries(["a", "b", "ta", "tb", "w", "ca", "cb", "fit", "box", "o", "front", "on"].map((n) => [n, U(n)]));
+  const u = Object.fromEntries(["a", "b", "ta", "tb", "w", "ca", "cb", "fit", "box", "o", "front", "on", "amt"].map((n) => [n, U(n)]));
   ["a", "b", "ta", "tb", "w"].forEach((n, k) => gl.uniform1i(u[n], k));
 
   function texture() {
@@ -101,14 +103,18 @@
     c.height = canvas.height;
     const x = c.getContext("2d");
     const lines = W / H < 1.1 ? p.t : [p.t.join(" ")];
-    const face = (s) => `800 expanded ${s}px Archivo, sans-serif`;
+    const own = getComputedStyle(document.documentElement);
+    const fam = own.getPropertyValue("--sm-font") || "Archivo";
+    const wide = SM.on && fam !== "Archivo" ? (own.getPropertyValue("--sm-wd") ? "extra-condensed" : "") : "expanded";
+    const face = (s) => `800 ${wide} ${s}px ${fam}, sans-serif`;
     x.font = face(100);
+    if (SM.on && "wordSpacing" in x) x.wordSpacing = "0.12em";
     if ("letterSpacing" in x) x.letterSpacing = "-5px";
     const widest = Math.max(...lines.map((l) => x.measureText(l).width));
     const size = Math.min((c.width * 0.94 * 100) / widest, (c.height * 0.5) / lines.length);
     x.font = face(size);
     if ("letterSpacing" in x) x.letterSpacing = `${-size * 0.05}px`;
-    x.fillStyle = p.ink;
+    x.fillStyle = inkOf(p);
     lines.forEach((l, k) => x.fillText(l, c.width * 0.025, c.height - size * (0.26 + (lines.length - 1 - k) * 0.84)));
     load(p.text, c);
   }
@@ -162,8 +168,8 @@
     const A = pools[now];
     const B = pools[turn ? turn.to : now];
     [A.pic, B.pic, A.text, B.text, waves].forEach((t, k) => bind(k, t));
-    gl.uniform3fv(u.ca, rgb(A.ink));
-    gl.uniform3fv(u.cb, rgb(B.ink));
+    gl.uniform3fv(u.ca, rgb(inkOf(A)));
+    gl.uniform3fv(u.cb, rgb(inkOf(B)));
     const view = W / H;
     const pic = 16 / 9;
     gl.uniform2f(u.fit, Math.min(1, view / pic), Math.min(1, pic / view));
@@ -171,6 +177,7 @@
     gl.uniform2f(u.o, turn ? turn.x : 0.5, turn ? turn.y : 0.5);
     const e = turn ? 1 - (1 - turn.t) ** 2 : 0;
     gl.uniform1f(u.front, e * (Math.hypot(view, 1) + 0.25) - 0.1);
+    gl.uniform1f(u.amt, SM.a);
     gl.uniform1f(u.on, turn ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -181,11 +188,11 @@
   function frame(t) {
     const dt = Math.min(0.05, (t - before) / 1000 || 0);
     before = t;
-    owed = Math.min(owed + dt * 60, 3);
+    owed = Math.min(owed + dt * 60 * SM.speed, 4);
     while (owed >= 1) { step(); owed--; }
     quiet += dt;
     if (quiet > 2.2) { quiet = 0; drop(0.15 + Math.random() * 0.7, 0.2 + Math.random() * 0.6, 1.1); }
-    if (turn && (turn.t += dt / 1.5) >= 1) { now = turn.to; turn = null; }
+    if (turn && (turn.t += (dt * SM.speed) / 1.5) >= 1) { now = turn.to; turn = null; }
     upload();
     draw();
     requestAnimationFrame(frame);
@@ -233,6 +240,7 @@
     upload();
     draw();
     new ResizeObserver(() => { size(); upload(); draw(); }).observe(water);
+    addEventListener("resize", () => { if (px) pools.forEach(drawTitle); draw(); }); // a new look can bring new letters
     if (!still) { drop(0.5, 0.45, 4, 6); requestAnimationFrame(frame); }
   }).catch(() => {});
 })();

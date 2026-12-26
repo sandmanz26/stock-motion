@@ -48,7 +48,7 @@
     folds.forEach((f, i) => {
       const t = i === 0 ? 1 : Math.max(0, Math.min(1, open - i + 1));
       const e = t * t * (3 - 2 * t);
-      const crease = (i % 2 ? 1 : -1) * 7;
+      const crease = (i % 2 ? 1 : -1) * 7 * SM.a;
       const a = crease + (180 - crease) * (1 - e);
       const r = (a * Math.PI) / 180;
       f.style.visibility = t > 0.002 ? "visible" : "hidden";
@@ -77,7 +77,7 @@
   function tick(t) {
     const dt = Math.min(0.04, (t - before) / 1000);
     before = t;
-    open += (goal - open) * (still ? 1 : 1 - Math.exp(-dt * (held ? 16 : 5.5)));
+    open += (goal - open) * (still ? 1 : 1 - Math.exp(-dt * (held ? 16 : 5.5) * SM.speed));
     if (!held && Math.abs(goal - open) < 0.001) { open = goal; awake = false; }
     render();
     if (awake) requestAnimationFrame(tick);

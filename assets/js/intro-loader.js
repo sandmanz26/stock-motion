@@ -36,7 +36,7 @@
     if (id !== run) return;
     const dt = Math.min(50, now - last);
     last = now;
-    shown = Math.min(still ? 1 : shown + dt / TIME, loaded / imgs.length);
+    shown = Math.min(still ? 1 : shown + (dt * SM.speed) / TIME, loaded / imgs.length);
     // eased count: quick start, slow finish
     num.textContent = Math.round((1 - Math.pow(1 - shown, 1.8)) * 100);
     if (shown < 1) {

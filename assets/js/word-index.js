@@ -60,6 +60,7 @@
 
   let target = 0;
   let pos = 0;
+  let lean = 0;
   let active = -1;
 
   function readScroll() {
@@ -76,10 +77,11 @@
   }
 
   function frame() {
-    pos += (target - pos) * 0.12;
+    pos += (target - pos) * SM.k(0.12);
+    lean += (Math.max(-1, Math.min(1, target - pos)) * 14 * SM.a - lean) * 0.2;
     if (Math.abs(target - pos) < 0.0005) pos = target;
     const y = stage.clientHeight / 2 - rowH / 2 - pos * rowH;
-    lists.forEach((l) => (l.style.transform = `translateY(${y}px)`));
+    lists.forEach((l) => (l.style.transform = `translateY(${y}px)${Math.abs(lean) > 0.05 ? ` skewX(${lean}deg)` : ""}`));
     clipTo(y);
     setActive(Math.round(pos));
     requestAnimationFrame(frame);

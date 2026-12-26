@@ -39,11 +39,13 @@
   const title = $("title");
   let active = -1;
   let swapTimer;
+  const accent = () => stage.style.setProperty("--accent", SM.on ? SM.ac : sections[active].accent);
+  addEventListener("sm:change", accent);
   function setActive(i, first) {
     if (i === active) return;
     active = i;
     const s = sections[i];
-    stage.style.setProperty("--accent", s.accent);
+    accent();
     $("num").style.transform = `translateY(${-i * 20}px)`;
     $("lbl").style.transform = `translateY(${-i * 22}px)`;
     $("pill").innerHTML = `${icons[s.icon]}<span></span>`;
@@ -79,7 +81,7 @@
   }
 
   function frame() {
-    pos += (target - pos) * 0.12;
+    pos += (target - pos) * SM.k(0.12);
     if (Math.abs(target - pos) < 0.00005) pos = target;
     $("fill").style.width = `${pos * 100}%`;
     $("explore").style.opacity = pos > 0.02 ? "0" : "1";
@@ -88,13 +90,13 @@
     let current = 0;
     figs.forEach((fig, i) => {
       if (i === 0) {
-        imgs[0].style.transform = `scale(${1 + Math.min(f, 1) * 0.08})`;
+        imgs[0].style.transform = `scale(${1 + Math.min(f, 1) * 0.08 * SM.a})`;
         return;
       }
       // hold each section, then wipe in the middle of the step
       const t = smooth((f - i + 0.6) / 0.6);
       fig.style.clipPath = `inset(${(1 - t) * 100}% 0 0 0)`;
-      imgs[i].style.transform = `scale(${1.18 - t * 0.18 + Math.max(0, f - i) * 0.08})`;
+      imgs[i].style.transform = `scale(${1 + (0.18 - t * 0.18 + Math.max(0, f - i) * 0.08) * SM.a})`;
       if (t > 0.5) current = i;
     });
     setActive(current);

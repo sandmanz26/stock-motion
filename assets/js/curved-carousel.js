@@ -43,7 +43,7 @@
     const Wc = onScreen / centreScale;
     const Hc = Wc * 0.62;
     alpha = Wc / R;
-    step = alpha + GAP;
+    step = alpha + GAP * SM.a;
     span = Math.max(items.length * step, Math.PI * 1.25);
     const a = alpha / STRIPS;
     const sw = 2 * R * Math.sin(a / 2) + 1.2; // +1.2 hides hairline seams
@@ -103,7 +103,7 @@
     if (!dragging) {
       vel *= 0.9;
       target += vel;
-      rot += (target - rot) * 0.1;
+      rot += (target - rot) * SM.k(0.1);
     }
     cards.forEach((c) => {
       const th = wrap(c.base - rot);

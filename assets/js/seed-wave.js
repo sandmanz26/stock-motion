@@ -67,10 +67,10 @@
       const near = Math.max(0, 1 - a); // 1 when it faces you
       const ease = near * near * (3 - 2 * near);
       const x = s * (Math.min(a, 1) * w * 0.74 + Math.max(0, a - 1) * gap);
-      const y = Math.sin(d * 0.85) * h * 0.16 * (1 - ease);
+      const y = Math.sin(d * 0.85) * h * 0.16 * SM.a * (1 - ease);
       const z = 90 * ease - a * 70;
       const ry = -s * (1 - ease) * 58 + flip * 180 * ease + speed * 16;
-      const rz = Math.cos(d * 0.85) * 9 * (1 - ease) * (s || 1);
+      const rz = Math.cos(d * 0.85) * 9 * SM.a * (1 - ease) * (s || 1);
       p.style.transform = `translate3d(${x - w / 2}px,${mid - h / 2 + y}px,${z}px) rotateZ(${rz}deg) rotateY(${ry}deg)`;
       p.style.setProperty("--dark", (Math.min(0.42, a * 0.11) * (1 - ease)).toFixed(3));
       p.style.visibility = a > 5.6 ? "hidden" : "visible";
@@ -93,8 +93,8 @@
     const dt = Math.min(0.04, (t - before) / 1000);
     before = t;
     const was = pos;
-    pos += (goal - pos) * (still ? 1 : 1 - Math.exp(-dt * (held ? 18 : 5)));
-    flip += (flipTo - flip) * (still ? 1 : 1 - Math.exp(-dt * 7));
+    pos += (goal - pos) * (still ? 1 : 1 - Math.exp(-dt * (held ? 18 : 5) * SM.speed));
+    flip += (flipTo - flip) * (still ? 1 : 1 - Math.exp(-dt * 7 * SM.speed));
     speed += (Math.max(-1, Math.min(1, dt ? ((pos - was) / dt) * 0.12 : 0)) - speed) * 0.2;
     if (!held && Math.abs(goal - pos) < 0.0008 && Math.abs(flipTo - flip) < 0.001 && Math.abs(speed) < 0.004) {
       pos = goal;

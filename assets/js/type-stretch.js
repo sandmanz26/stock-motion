@@ -138,6 +138,11 @@
     document.documentElement.style.setProperty("--ink", inks[theme][1]);
   });
 
+  addEventListener("sm:change", () => { // a new look brings its own ink
+    theme = 0;
+    ["--bg", "--ink"].forEach((k) => document.documentElement.style.removeProperty(k));
+  });
+
   let base;
   function size() {
     const old = W && { W, H };
@@ -157,9 +162,9 @@
   // until somebody takes over, it stretches by itself
   function demo(t) {
     if (own) return;
-    const a = t / 1000;
-    s.w = base.w * (1 + 0.26 * Math.sin(a * 1.1));
-    s.h = base.h * (1 + 0.42 * Math.sin(a * 0.83 + 2));
+    const a = (t * SM.speed) / 1000;
+    s.w = Math.min(W * 0.92, base.w * (1 + 0.26 * Math.min(2, SM.a) * Math.sin(a * 1.1))); // the word never leaves the page
+    s.h = base.h * (1 + 0.42 * Math.min(2, SM.a) * Math.sin(a * 0.83 + 2));
     s.wt = Math.round((500 + 380 * Math.sin(a * 0.6 + 0.8)) / 10) * 10;
     s.r = 0.05 * Math.sin(a * 0.7);
     $("weight").value = s.wt;

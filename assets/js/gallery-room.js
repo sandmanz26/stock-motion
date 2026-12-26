@@ -172,11 +172,11 @@
 
   function frame() {
     idle++;
-    if (idle > 240 && !dragging) baseYaw += 0.0007; // slow drift when untouched
-    const ty = baseYaw + lookX * 0.32;
-    const tp = basePitch - lookY * 0.18;
-    yaw += (ty - yaw) * 0.06;
-    pitch += (tp - pitch) * 0.06;
+    if (idle > 240 && !dragging) baseYaw += 0.0007 * SM.speed; // slow drift when untouched
+    const ty = baseYaw + lookX * 0.32 * SM.a;
+    const tp = basePitch - lookY * 0.18 * SM.a;
+    yaw += (ty - yaw) * SM.k(0.06);
+    pitch += (tp - pitch) * SM.k(0.06);
     room.style.transform = `translateZ(${P}px) rotateX(${pitch}rad) rotateY(${yaw}rad)`;
 
     let best = null;

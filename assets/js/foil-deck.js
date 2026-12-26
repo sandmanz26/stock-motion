@@ -12,7 +12,7 @@
   const $ = (id) => document.getElementById(id);
   const stage = $("stage");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = (ms) => new Promise((ok) => setTimeout(ok, still ? 0 : ms));
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, still ? 0 : SM.ms(ms)));
   const rays = Array.from({ length: 36 }, (_, k) => `<path d="M100 150L${100 + 300 * Math.cos((k * Math.PI) / 18)} ${150 + 300 * Math.sin((k * Math.PI) / 18)}"/>`).join("");
   const back = `<svg viewBox="0 0 200 300" aria-hidden="true"><rect width="200" height="300" fill="#7a1fd1"/><g stroke="#c9a0ff" stroke-width="2.4" fill="none">${rays}</g><rect x="9" y="9" width="182" height="282" rx="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="100" cy="150" r="42" fill="#7a1fd1" stroke="#fff" stroke-width="3"/><circle cx="100" cy="150" r="24" fill="#ffd23c"/></svg>`;
 
@@ -131,7 +131,7 @@
     c.style.setProperty("--mx", mx.toFixed(3));
     c.style.setProperty("--my", my.toFixed(3));
     c.tilt.style.transition = "transform .18s ease-out";
-    c.tilt.style.transform = `rotateX(${(0.5 - my) * 26}deg) rotateY(${180 + (mx - 0.5) * 34}deg)`;
+    c.tilt.style.transform = `rotateX(${(0.5 - my) * 26 * SM.a}deg) rotateY(${180 + (mx - 0.5) * 34 * SM.a}deg)`;
   }
   function level(c) {
     c.tilt.style.transition = "";

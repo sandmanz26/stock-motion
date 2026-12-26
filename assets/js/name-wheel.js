@@ -65,7 +65,7 @@
 
   // names ride the rim of a big wheel whose hub sits off-screen to the left
   function frame() {
-    pos += (target - pos) * 0.1;
+    pos += (target - pos) * SM.k(0.1);
     if (Math.abs(target - pos) < 0.0005) pos = target;
     const W = stage.clientWidth;
     const H = stage.clientHeight;
@@ -73,7 +73,7 @@
     const R = small ? H * 0.75 : Math.max(H * 0.95, 760);
     const cx = (small ? 0.06 : 0.23) * W - R;
     const cy = small ? H * 0.38 : H / 2;
-    const STEP = small ? 0.16 : 0.15; // radians between names
+    const STEP = (small ? 0.16 : 0.15) * (0.7 + 0.3 * SM.a); // radians between names
 
     els.forEach((el, i) => {
       const d = i - pos;

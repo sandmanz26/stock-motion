@@ -26,7 +26,7 @@
   let last = null;
   function drop(x, y, vx, vy) {
     const el = pool[next++ % pool.length];
-    const turn = Math.max(-16, Math.min(16, vx * 0.12));
+    const turn = Math.max(-16, Math.min(16, vx * 0.12 * SM.a));
     el.style.zIndex = String((z = (z % 900) + 1));
     el.getAnimations().forEach((a) => a.cancel());
     const at = (dx, dy, s, r) => `translate(${x + dx}px, ${y + dy}px) rotate(${r}deg) scale(${s})`;

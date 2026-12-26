@@ -45,7 +45,7 @@
   }
 
   function frame() {
-    pos += (target - pos) * 0.11;
+    pos += (target - pos) * SM.k(0.11);
     if (Math.abs(target - pos) < 0.00005) pos = target;
     mouse.x += (mouse.tx - mouse.x) * 0.07;
     mouse.y += (mouse.ty - mouse.y) * 0.07;
@@ -73,7 +73,7 @@
       const fx = F.x + F.w / 2 + spread * F.w * 0.56 + mouse.x * depth * 16;
       const fy = F.y + F.h * (0.3 - (i % 3) * 0.07) + shut * F.h * 0.08 + mouse.y * depth * 8;
       const x = mix(gx, fx, t);
-      const y = mix(gy, fy, t) - Math.sin(t * Math.PI) * H * 0.12;
+      const y = mix(gy, fy, t) - Math.sin(t * Math.PI) * H * 0.12 * SM.a;
       const rot = t * (spread * 26 + ((i % 3) - 1) * 4);
       el.style.zIndex = String(10 + i);
       el.style.transform = `translate(${x - cw / 2}px, ${y - ch / 2}px) rotate(${rot}deg) scale(${mix(1, s, t)})`;

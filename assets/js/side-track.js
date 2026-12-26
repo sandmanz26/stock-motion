@@ -27,7 +27,7 @@
     let d = `M0 ${H * 0.8}`;
     let y = H * 0.8;
     for (let x = 0, k = 0; x < TW; x += step, k++) {
-      const ny = H * (k % 2 ? 0.78 : 0.3) + Math.sin(k * 1.7) * H * 0.08;
+      const ny = H * (0.54 + ((k % 2 ? 0.24 : -0.24) + Math.sin(k * 1.7) * 0.08) * Math.min(SM.a, 1.4)); // higher would leave the page
       d += ` C${x + step / 2} ${y} ${x + step / 2} ${ny} ${x + step} ${ny}`;
       y = ny;
     }
@@ -55,7 +55,7 @@
     target = Math.min(travel, Math.max(0, -scroller.getBoundingClientRect().top));
   }
   function frame() {
-    pos += (target - pos) * 0.12;
+    pos += (target - pos) * SM.k(0.12);
     if (Math.abs(target - pos) < 0.05) pos = target;
     track.style.transform = `translate3d(${-pos}px,0,0)`;
     // the bean starts at the left and ends near the right edge

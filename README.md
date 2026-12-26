@@ -32,6 +32,14 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 26 | [Foil Deck](pieces/foil-deck.html) | Card fan laid out on an arc, 3D flip, pointer tilt and a foil layer (`mix-blend-mode: color-dodge`) that slides with it. Riffle shuffle between draws; no card twice in a row. |
 | 27 | [Type Stretch](pieces/type-stretch.html) | Selection box with nine handles driving a variable font: box width is solved to the `wdth` axis, height to size, slider to weight. Handles also work with arrow keys. |
 
+## Looks
+
+Every piece has a **Looks** tab with four ready looks and a fifth, **Custom**, where you choose the colours, headline letters, speed and the strength of the main effect. The first look is the piece as it was made.
+
+- The look is kept in the address: `?look=2`, or `?look=custom&bg=ffc2e2&ink=5a0a3c&ac=ffab5c&font=s&speed=1.3&effect=2`. **Copy link** in the panel gives that address. The browser also remembers your last Custom look for each piece.
+- It all lives in `assets/js/variants.js`. The `PIECES` table at the top holds the colours, looks and effect name of each piece.
+- When you copy a piece into a client site, copy `variants.js` with it: the piece reads its speed and effect strength from there. To ship one fixed look without the tab, remove the `document.body.appendChild(host)` line and open the page with that look's address.
+
 ## Run locally
 
 ```bash

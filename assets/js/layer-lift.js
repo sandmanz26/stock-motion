@@ -38,7 +38,9 @@
   const smooth = (v) => ((v = clamp(v)), v * v * (3 - 2 * v));
   const mix = (a, b, t) => a + (b - a) * t;
   const rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
-  const stops = [home, ...layers.map((l) => l.bg), home].map(rgb);
+  let stops;
+  const tint = () => (stops = [home, ...layers.map((l) => l.bg), home].map((h, i, all) => rgb(SM.on && (!i || i === all.length - 1) ? SM.bg : SM.c(h))));
+  tint();
 
   let W, H, U, tall;
   function size() {
@@ -69,7 +71,7 @@
       const x = mix(W * 0.5, fx, lift);
       const y = mix(cy, fy + d * H * (tall ? 0.78 : 0.52), lift);
       const z = mix(1, mix(0.78, 1.32, smooth(near)), lift);
-      const turn = lift * (d * 9 + speed * (i % 2 ? 1 : -1) * 5);
+      const turn = lift * SM.a * (d * 9 + speed * (i % 2 ? 1 : -1) * 5);
       l.im.style.transform = `translate(${x - (w * 1.35) / 2}px,${y - (h * 1.35) / 2}px) rotate(${turn}deg) scale(${(z / 1.35) * (1 + squash)},${(z / 1.35) * (1 - squash)})`;
       l.li.classList.toggle("on", lift > 0.6 && Math.round(f) === i);
     });
@@ -84,7 +86,7 @@
   function tick() {
     const goal = clamp(scrollY / ($("run").offsetHeight - H)) * (n + 1);
     const gap = goal - s;
-    s += gap * 0.12;
+    s += gap * SM.k(0.12);
     speed += (clamp(gap * 1.6, -1, 1) - speed) * 0.2;
     if (Math.abs(gap) < 0.0005 && Math.abs(speed) < 0.005) { s = goal; speed = 0; running = false; }
     render();
@@ -93,6 +95,7 @@
   const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
   addEventListener("scroll", wake, { passive: true });
   addEventListener("resize", () => { size(); wake(); });
+  addEventListener("sm:change", () => { tint(); wake(); });
   size();
   render();
   wake();

@@ -126,8 +126,8 @@
         b.vy = (b.y - b.py) / h;
         const v = Math.hypot(b.vx, b.vy);
         if (v > 3600) { b.vx *= 3600 / v; b.vy *= 3600 / v; }
-        if (b.floor && b.fall > 260) b.vy = -b.fall * 0.38;
-        if (b.edge) b.vx = -b.side * 0.45;
+        if (b.floor && b.fall > 260) b.vy = -b.fall * Math.min(0.85, 0.38 * SM.a);
+        if (b.edge) b.vx = -b.side * Math.min(0.9, 0.45 * SM.a);
         if (b.hit) {
           b.vx *= 1 - 1.4 * h;
           b.w += (b.vx / b.r - b.w) * Math.min(1, 14 * h);
@@ -154,7 +154,9 @@
   function tick(t) {
     const dt = Math.min(0.022, Math.max(0.004, (t - before) / 1000));
     before = t;
-    step(dt);
+    const go = dt * SM.speed;
+    const parts = Math.ceil(go / 0.022); // short steps, or fast fruit passes through the crate
+    for (let i = 0; i < parts; i++) step(go / parts);
     for (let i = all.length - 1; i >= 0; i--) if (all[i].gone && all[i].y > H + all[i].r) all.splice(i, 1)[0].im.remove();
     render();
     calm = held || all.some((b) => Math.hypot(b.vx, b.vy) > 9) ? 0 : calm + dt;
