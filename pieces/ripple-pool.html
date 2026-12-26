@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ripple Pool · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --bar: #06323d; --on: #d9fbff; }
+    body { background: var(--bar); color: var(--on); overflow: hidden; }
+    .stage { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; transition: background .9s; background: var(--bar); }
+    .water { position: relative; min-height: 0; overflow: hidden; }
+    .water canvas, .water img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .water canvas { touch-action: none; cursor: crosshair; }
+    .water img { object-fit: cover; }
+    .water h1 { position: absolute; left: 3vw; bottom: .1em; margin: 0; font: 800 13vw/.9 "Archivo", sans-serif; font-stretch: 112%; letter-spacing: -.05em; }
+    .gl h1 { clip-path: inset(50%); }
+    .bar { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 18px 3vw 22px; transition: color .9s; }
+    .bar p { margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.4; }
+    .pools { display: flex; gap: 6px; }
+    .pools button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: none; color: inherit; font: 600 16px/1.1 "Archivo", sans-serif; cursor: pointer; transition: background .3s, color .3s; }
+    .pools button:hover { background: rgba(255, 255, 255, .14); }
+    .pools button[aria-pressed="true"] { background: var(--on); color: var(--bar); }
+    .pools button:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .bar { grid-template-columns: 1fr; gap: 14px; padding: 16px 16px 18px; }
+      .bar p { min-height: 4.2em; font-size: 16px; }
+      .pools { display: grid; grid-template-columns: 1fr 1fr; }
+      .pools button { padding: 0 10px; }
+    }
+    @media (max-height: 480px) {
+      .bar { padding: 8px 3vw 10px; gap: 16px; }
+      .bar p { font-size: 13px; }
+      .pools button { min-height: 44px; padding: 0 13px; font-size: 14px; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="water" id="water"><img id="flat" alt="" /><h1 id="title" aria-live="polite"></h1></div>
+    <div class="bar"><p id="text"></p><div class="pools" id="pools" role="group" aria-label="Pools"></div></div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/ripple-pool.js"></script>
+</body>
+</html>

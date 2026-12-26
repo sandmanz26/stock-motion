@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Day Dial · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    :root { --ink: #4b2158; }
+    body { background: #0b1830; color: #1d1a16; overflow: hidden; }
+    .stage { position: relative; height: 100vh; height: 100dvh; overflow: hidden; overflow: clip; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .stage.held { cursor: grabbing; }
+    .sky, .land { position: absolute; inset: 0; }
+    .sky img, .land img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; opacity: 0; pointer-events: none; }
+    .land { -webkit-mask: url(../assets/img/dd-mask.webp) 50% 80% / cover no-repeat; mask: url(../assets/img/dd-mask.webp) 50% 80% / cover no-repeat; pointer-events: none; }
+    .clock { position: absolute; left: 0; right: 0; top: 0; margin: 0; display: flex; justify-content: center; color: var(--ink); font: 800 200px/1 "Archivo", sans-serif; letter-spacing: 0; pointer-events: none; }
+    .clock span { display: block; width: .6em; text-align: center; }
+    .clock span:nth-child(3) { width: .3em; transform: translateY(-.06em); }
+    .head { position: absolute; top: 20px; right: 3vw; left: 3vw; padding-left: 190px; display: flex; justify-content: space-between; gap: 30px; color: var(--ink); pointer-events: none; }
+    .head h1 { margin: 0; font: 700 clamp(22px, 2.2vw, 34px)/1 "Archivo", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+    .head p { margin: 0; width: 30ch; font-size: 17px; line-height: 1.35; }
+    .dial { --d: min(1000px, 150vw); position: absolute; left: 50%; bottom: calc(var(--d) * -1 + var(--show)); --show: 150px; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; background: #fbf3df; }
+    .dial:focus-visible { outline: 4px solid #fbf3df; outline-offset: 5px; }
+    .ring { position: absolute; inset: 0; }
+    .ring i { position: absolute; left: 50%; top: 0; height: 50%; width: 2px; margin-left: -1px; transform-origin: 50% 100%; }
+    .ring i::before { content: ""; position: absolute; left: 0; top: 12px; width: 2px; height: 9px; background: #1d1a16; }
+    .ring i.h::before { height: 18px; }
+    .ring i b { position: absolute; left: 50%; top: 38px; transform: translateX(-50%); font: 600 20px/1 "Archivo", sans-serif; font-style: normal; }
+    .pin { position: absolute; left: 50%; top: -9px; width: 6px; height: 42px; margin-left: -3px; border-radius: 3px; background: #e0401c; }
+    .play { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); min-width: 150px; min-height: 48px; border: 0; border-radius: 24px; background: #1d1a16; color: #fbf3df; font: 600 16px/1 "Archivo", sans-serif; cursor: pointer; }
+    .play:hover { background: #e0401c; }
+    .play:focus-visible { outline: 3px solid #e0401c; outline-offset: 3px; }
+    @media (max-width: 760px) and (orientation: portrait) {
+      .head { top: 84px; left: 16px; right: 16px; padding: 0; flex-direction: column; gap: 10px; }
+      .head h1 { font-size: 30px; }
+      .dial { --d: 780px; }
+      .clock { flex-wrap: wrap; width: 1.24em; right: auto; left: 50%; margin-left: -.62em; line-height: .8; }
+      .clock span:nth-child(3) { display: none; }
+    }
+    @media (max-height: 480px) {
+      .dial { --show: 106px; }
+      .ring i b { top: 32px; font-size: 16px; }
+      .play { bottom: 6px; min-height: 44px; }
+      .head p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="sky" id="sky"></div>
+    <div class="clock" id="clock" aria-hidden="true"><span></span><span></span><span>:</span><span></span><span></span></div>
+    <div class="land" id="land"></div>
+    <div class="head"><h1>Rumah Angin</h1><p id="note" aria-live="polite"></p></div>
+    <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24">
+      <div class="ring" id="ring"></div><div class="pin"></div>
+    </div>
+    <button type="button" class="play" id="play">Play the day</button>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/day-dial.js"></script>
+</body>
+</html>

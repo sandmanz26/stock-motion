@@ -22,6 +22,9 @@ A collection of scroll and drag motion studies. Plain HTML, CSS and JavaScript, 
 | 16 | [Side Track](pieces/side-track.html) | Pinned horizontal scroll, one pixel for one pixel. SVG road drawn with `stroke-dashoffset`, a dot riding it, and image parallax. |
 | 17 | [Image Trail](pieces/image-trail.html) | Recycled pool of images dropped along the pointer path (Web Animations), headline in `mix-blend-mode: difference`. Idle loop when untouched; static layout for reduced motion. |
 | 18 | [Page Shift](pieces/page-shift.html) | Shared-element transition from grid to page and back, with a wipe between pages. Uses the History API, so links and Back work. |
+| 19 | [Ripple Pool](pieces/ripple-pool.html) | WebGL shader bent by a small height-field water simulation. The title is drawn into the water. Pools change with a spreading ring. Plain photo if WebGL is missing. |
+| 20 | [Layer Lift](pieces/layer-lift.html) | Sticky scroll through seven cut-out layers: they separate, take turns in focus with a background colour each, then restack with a squash. Plain list for reduced motion. |
+| 21 | [Day Dial](pieces/day-dial.html) | Four matching photos blended by hour. Drag, wheel or arrow keys turn a 24-hour dial (`role="slider"`). A CSS mask puts the clock behind the house. |
 
 ## Run locally
 

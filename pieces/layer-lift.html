@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Layer Lift · Stock Motion</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    body { background: #ffc629; color: #2b0f06; }
+    .run { height: 1000vh; position: relative; }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #ffc629; }
+    .stage img { position: absolute; left: 0; top: 0; max-width: none; will-change: transform; }
+    .big { position: absolute; left: 3vw; right: 3vw; top: 9vh; margin: 0; text-align: center; font: 900 min(12.4vw, 25vh)/.84 "Archivo", sans-serif; font-stretch: 100%; letter-spacing: -.06em; word-spacing: .1em; }
+    .big span { display: inline-block; overflow: hidden; padding: .06em .05em .16em; margin-bottom: -.16em; }
+    .big b { display: inline-block; font-weight: inherit; transition: transform .7s cubic-bezier(.2,.8,.15,1); }
+    .big:not(.on) b { transform: translateY(125%); }
+    .notes { position: absolute; z-index: 20; left: 3vw; bottom: 7vh; width: 46vw; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+    .notes li { position: absolute; left: 0; bottom: 0; }
+    .notes h2 { margin: 0; overflow: hidden; padding: .05em .06em .2em 0; font: 900 min(9.4vw, 30vh)/.86 "Archivo", sans-serif; letter-spacing: -.06em; }
+    .notes h2 span { display: inline-block; transform: translateY(125%); transition: transform .55s cubic-bezier(.2,.8,.15,1); }
+    .notes p { margin: 0; max-width: 32ch; min-height: 2.8em; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.4; opacity: 0; transition: opacity .25s; }
+    .notes li.on h2 span { transform: none; }
+    .notes li.on p { opacity: 1; transition: opacity .4s .15s; }
+    @media (max-aspect-ratio: 1) {
+      .big { font-size: 21vw; top: max(80px, 9vh); }
+      .notes { left: 16px; right: 16px; width: auto; bottom: 5vh; }
+      .notes h2 { font-size: 20vw; }
+    }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .big { top: 4vh; font-size: min(12vw, 19vh); }
+      .notes p { font-size: 15px; }
+    }
+    /* reduced motion: a plain list, nothing moves */
+    .flat .run { height: auto; }
+    .flat .stage { position: static; height: auto; overflow: visible; padding: 110px 3vw 60px; }
+    .flat .big { position: static; }
+    .flat .big#end { padding-top: 40px; }
+    .flat .notes { position: static; width: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 4vw; margin: 50px 0; }
+    .flat .notes li { position: static; }
+    .flat .notes h2 { font-size: 52px; }
+    .flat .notes h2 span { transform: none; }
+    .flat .notes p { opacity: 1; }
+    .flat .stage img { position: static; width: 230px; height: 170px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <main class="run" id="run">
+    <div class="stage" id="stage">
+      <h1 class="big on" id="start"><span><b>Roti</b></span> <span><b>Tumpuk</b></span></h1>
+      <ol class="notes" id="notes"></ol>
+      <p class="big" id="end"><span><b>Eat it</b></span> <span><b>hot</b></span></p>
+    </div>
+  </main>
+
+  <a class="sm-back" href="../index.html">← Collection</a>
+
+  <script src="../assets/js/layer-lift.js"></script>
+</body>
+</html>

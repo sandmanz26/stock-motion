@@ -1,16 +1,16 @@
 # Handoff
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## State
 
-- Eighteen pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
+- Twenty-one pieces plus the collection page. Plain HTML, CSS and JavaScript, no build step. See `README.md` for the list.
 - Every page adapts to phones (portrait and landscape), tablets and small laptops. For pieces 01 to 09, the desktop layout at 1440x900 was compared before and after and did not change beyond animation timing.
 
 ## Responsive rules
 
 - Fixes sit at the end of each piece's `<style>`, under `/* responsive */`. Add new small-screen rules there.
-- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 18 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
+- Pieces 01 to 09 were checked at 320x568, 390x844, 844x390, 820x1180 and 1100x720; pieces 10 to 21 at 320x568, 390x844, 844x390 and 1440x900. All in Chromium with touch emulation. Not checked on real phones or in Safari.
 - Full-screen stages use `100dvh` on small screens so the mobile address bar does not hide the bottom controls.
 - `connected-stories.js` has separate photo positions for portrait screens (`tall`).
 - `drift-portfolio` uses its small-screen layout up to 1200px. The width is set in both the CSS and the JS (`mobile`), so change them together.
@@ -18,6 +18,7 @@ Last updated: 2026-12-25
 ## Images
 
 - Forty photos were generated with Higgsfield for pieces 10, 11, 12, 13, 15 and 18, using 22 of the 40 credits the owner allowed on 2026-12-25. Prefixes: `fw` field work, `ho` hotel, `dye` cloth, `wr` homeware, `nm` night market, `pr` prints.
+- Fifteen more were made for pieces 19 to 21, using 9.5 credits (31.5 of the 40 in total). Prefixes: `rp` pools, `ll` sandwich layers (blue background removed), `dd` house. `dd-mask.webp` marks everything in front of the sky and must stay the same size and position as the `dd` photos.
 - They are resized WebP, 760 to 1800 px wide. Pieces 01 to 09, 14, 16 and 17 keep their earlier images.
 
 ## Awwwards nominees
@@ -36,6 +37,8 @@ The live sites have **not** been seen yet. `www.awwwards.com` was added to the e
 | 16 Side Track | Horizontal scroll | [Klmnko](https://www.awwwards.com/sites/klmnko), [Iertqa](https://www.awwwards.com/sites/iertqa) |
 | 17 Image Trail | Cursor image trail | [Charlotte Beaude element](https://www.awwwards.com/inspiration/charlotte-beaude-cursor-trail-effect) |
 | 18 Page Shift | Page transition | [The Performance Lab element](https://www.awwwards.com/inspiration/page-transition-the-performance-lab) |
+
+Pieces 19 to 21 are our own ideas and do not start from a nominee.
 
 "Element" links are Awwwards inspiration entries, not confirmed nominees.
 
